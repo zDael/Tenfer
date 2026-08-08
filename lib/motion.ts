@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import type { Transition, Variants } from "framer-motion";
 
 /**
@@ -73,19 +73,34 @@ const reduzidos = {
  * @media (prefers-reduced-motion: reduce) — o CSS acerta desde o primeiro
  * pixel, sem depender de hidratação.
  */
+const CONSULTA_MOVIMENTO = "(prefers-reduced-motion: reduce)";
+
+function assinarMovimento(aoMudar: () => void) {
+  const consulta = window.matchMedia(CONSULTA_MOVIMENTO);
+  consulta.addEventListener("change", aoMudar);
+  return () => consulta.removeEventListener("change", aoMudar);
+}
+
+function lerMovimento() {
+  return window.matchMedia(CONSULTA_MOVIMENTO).matches;
+}
+
+/** No servidor não existe media query. Assumimos movimento normal. */
+function lerMovimentoNoServidor() {
+  return false;
+}
+
 export function useReduzirMovimento(): boolean {
-  const [reduzir, setReduzir] = useState(false);
-
-  useEffect(() => {
-    const consulta = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const aplicar = () => setReduzir(consulta.matches);
-
-    aplicar();
-    consulta.addEventListener("change", aplicar);
-    return () => consulta.removeEventListener("change", aplicar);
-  }, []);
-
-  return reduzir;
+  // `useSyncExternalStore` é feito exatamente para isto: um valor que vive
+  // fora do React, que muda por conta própria, e que tem uma resposta
+  // diferente no servidor e no navegador. Ele cuida da hidratação sozinho —
+  // usa a versão do servidor no primeiro render e corrige em seguida — sem
+  // useState nem useEffect.
+  return useSyncExternalStore(
+    assinarMovimento,
+    lerMovimento,
+    lerMovimentoNoServidor,
+  );
 }
 
 /** Devolve o preset certo para a preferência atual do sistema. */

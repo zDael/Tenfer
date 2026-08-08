@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -90,17 +90,29 @@ function Sair() {
   );
 }
 
+/** O dia nunca muda enquanto a tela está aberta, então não há o que assinar. */
+function assinarNada() {
+  return () => {};
+}
+
+function lerDiaDaSemana() {
+  const dia = new Date().toLocaleDateString("pt-BR", { weekday: "long" });
+  return dia.charAt(0).toUpperCase() + dia.slice(1);
+}
+
+/** Vazio no servidor: o Next gera este HTML no build, e a data do deploy
+    não é a data em que ela está estudando. */
+function lerDiaNoServidor() {
+  return "";
+}
+
 function Cabecalho() {
   const { theme, toggleTheme } = useTheme();
-  const [diaDaSemana, setDiaDaSemana] = useState("");
-
-  // Calculado no navegador, não na renderização inicial. O Next gera o HTML
-  // desta página no build; se a data fosse lida ali, ficaria congelada no dia
-  // em que o deploy aconteceu.
-  useEffect(() => {
-    const dia = new Date().toLocaleDateString("pt-BR", { weekday: "long" });
-    setDiaDaSemana(dia.charAt(0).toUpperCase() + dia.slice(1));
-  }, []);
+  const diaDaSemana = useSyncExternalStore(
+    assinarNada,
+    lerDiaDaSemana,
+    lerDiaNoServidor,
+  );
 
   return (
     <header className={styles.cabecalho}>

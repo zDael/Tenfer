@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { AuthGuard } from "@/components/AuthGuard";
 import { Tela } from "@/components/Tela";
 import { TabBar } from "@/components/TabBar";
@@ -58,24 +59,42 @@ function Conteudo() {
  * agrupada por dia.
  */
 function Lista({ tentativas }: { tentativas: Tentativa[] }) {
-  let dataAnterior: string | null = null;
+  // O agrupamento por dia acontece ANTES de renderizar.
+  //
+  // A primeira versão guardava a data anterior numa variável e a reatribuía
+  // dentro do .map. Funcionava, mas dependia de o React renderizar os filhos
+  // em ordem e uma única vez — o que ele não promete. Uma passada pura aqui
+  // não depende de nada disso, e ainda deixa o HTML mais correto: cada dia
+  // vira uma lista própria em vez de <p> soltos dentro de <li>.
+  const grupos = useMemo(() => {
+    const saida: { data: string; itens: Tentativa[] }[] = [];
+
+    for (const tentativa of tentativas) {
+      const data = rotuloDeData(tentativa.quando);
+      const ultimo = saida[saida.length - 1];
+
+      if (ultimo && ultimo.data === data) ultimo.itens.push(tentativa);
+      else saida.push({ data, itens: [tentativa] });
+    }
+
+    return saida;
+  }, [tentativas]);
 
   return (
-    <ul className={styles.lista} role="list">
-      {tentativas.map((tentativa) => {
-        const data = rotuloDeData(tentativa.quando);
-        // O cabeçalho de data só aparece quando o dia muda.
-        const mostrarData = data !== dataAnterior;
-        dataAnterior = data;
-
-        return (
-          <li key={tentativa.id}>
-            {mostrarData && <p className={styles.dia}>{data}</p>}
-            <Linha tentativa={tentativa} />
-          </li>
-        );
-      })}
-    </ul>
+    <div className={styles.lista}>
+      {grupos.map((grupo) => (
+        <section key={grupo.data}>
+          <h2 className={styles.dia}>{grupo.data}</h2>
+          <ul role="list">
+            {grupo.itens.map((tentativa) => (
+              <li key={tentativa.id}>
+                <Linha tentativa={tentativa} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 

@@ -41,6 +41,51 @@ export default function AdicionarPage() {
   );
 }
 
+type Rascunho = {
+  tipo?: Tipo;
+  frente?: string;
+  verso?: string;
+  enunciado?: string;
+  alternativas?: string[];
+  correta?: number;
+  explicacao?: string;
+};
+
+/**
+ * Lê o rascunho na PRIMEIRA renderização, e não num efeito.
+ *
+ * Dá para fazer assim porque este formulário nunca é renderizado no servidor:
+ * o AuthGuard mostra o carregador até a sessão existir, então quando o
+ * Formulario monta já estamos no navegador, com localStorage disponível. Não
+ * há HTML do servidor para divergir.
+ */
+function lerRascunho(): Rascunho {
+  try {
+    const bruto = localStorage.getItem(CHAVE_RASCUNHO);
+    if (!bruto) return {};
+
+    const d: unknown = JSON.parse(bruto);
+    if (typeof d !== "object" || d === null) return {};
+    const r = d as Record<string, unknown>;
+
+    return {
+      tipo: r.tipo === "flashcard" || r.tipo === "questao" ? r.tipo : undefined,
+      frente: typeof r.frente === "string" ? r.frente : undefined,
+      verso: typeof r.verso === "string" ? r.verso : undefined,
+      enunciado: typeof r.enunciado === "string" ? r.enunciado : undefined,
+      alternativas:
+        Array.isArray(r.alternativas) && r.alternativas.length >= MIN_ALTERNATIVAS
+          ? r.alternativas.map(String).slice(0, MAX_ALTERNATIVAS)
+          : undefined,
+      correta: typeof r.correta === "number" ? r.correta : undefined,
+      explicacao: typeof r.explicacao === "string" ? r.explicacao : undefined,
+    };
+  } catch {
+    // Rascunho corrompido não pode impedir o cadastro. Segue vazio.
+    return {};
+  }
+}
+
 function Formulario() {
   const { supabase, session } = useSession();
   const {
@@ -50,19 +95,22 @@ function Formulario() {
     recarregar,
   } = useOpcoes();
 
-  const [tipo, setTipo] = useState<Tipo>("flashcard");
-  const [materiaId, setMateriaId] = useState("");
-  const [topicoId, setTopicoId] = useState("");
+  // Inicializadores preguiçosos: rodam uma vez, no primeiro render.
+  const [inicial] = useState(lerRascunho);
 
-  const [frente, setFrente] = useState("");
-  const [verso, setVerso] = useState("");
+  const [tipo, setTipo] = useState<Tipo>(inicial.tipo ?? "flashcard");
+  const [materiaEscolhida, setMateriaEscolhida] = useState("");
+  const [topicoEscolhido, setTopicoEscolhido] = useState("");
 
-  const [enunciado, setEnunciado] = useState("");
-  const [alternativas, setAlternativas] = useState<string[]>(() =>
-    Array(MIN_ALTERNATIVAS).fill(""),
+  const [frente, setFrente] = useState(inicial.frente ?? "");
+  const [verso, setVerso] = useState(inicial.verso ?? "");
+
+  const [enunciado, setEnunciado] = useState(inicial.enunciado ?? "");
+  const [alternativas, setAlternativas] = useState<string[]>(
+    () => inicial.alternativas ?? Array(MIN_ALTERNATIVAS).fill(""),
   );
-  const [correta, setCorreta] = useState(0);
-  const [explicacao, setExplicacao] = useState("");
+  const [correta, setCorreta] = useState(inicial.correta ?? 0);
+  const [explicacao, setExplicacao] = useState(inicial.explicacao ?? "");
 
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -80,37 +128,15 @@ function Formulario() {
   /** Só começa a salvar rascunho depois que ela digitar algo de verdade. */
   const digitou = useRef(false);
 
+  // A seleção padrão é DERIVADA, não guardada por um efeito.
+  //
+  // Antes, um efeito escrevia a primeira matéria no estado assim que a lista
+  // chegava — o que provoca um render extra e, se a lista chegar duas vezes,
+  // pode brigar com a escolha dela. Aqui o valor vazio simplesmente significa
+  // "ainda não escolhi", e a primeira da lista é o padrão.
+  const materiaId = materiaEscolhida || materias?.[0]?.id || "";
   const materiaAtual = materias?.find((m) => m.id === materiaId) ?? null;
-
-  // Escolhe a primeira matéria e o primeiro tópico assim que a lista chega.
-  useEffect(() => {
-    if (!materias || materias.length === 0 || materiaId) return;
-    const primeira = materias[0];
-    setMateriaId(primeira.id);
-    setTopicoId(primeira.topicos[0]?.id ?? "");
-  }, [materias, materiaId]);
-
-  // ---- Rascunho automático -------------------------------------------------
-  // Recupera o que ficou pela metade. Sem modal, sem perguntar: o texto
-  // simplesmente está lá quando ela volta.
-  useEffect(() => {
-    try {
-      const bruto = localStorage.getItem(CHAVE_RASCUNHO);
-      if (!bruto) return;
-      const d = JSON.parse(bruto);
-      if (d.tipo === "flashcard" || d.tipo === "questao") setTipo(d.tipo);
-      if (typeof d.frente === "string") setFrente(d.frente);
-      if (typeof d.verso === "string") setVerso(d.verso);
-      if (typeof d.enunciado === "string") setEnunciado(d.enunciado);
-      if (Array.isArray(d.alternativas) && d.alternativas.length >= MIN_ALTERNATIVAS) {
-        setAlternativas(d.alternativas.map(String).slice(0, MAX_ALTERNATIVAS));
-      }
-      if (typeof d.correta === "number") setCorreta(d.correta);
-      if (typeof d.explicacao === "string") setExplicacao(d.explicacao);
-    } catch {
-      // Rascunho corrompido não pode impedir o cadastro. Segue vazio.
-    }
-  }, []);
+  const topicoId = topicoEscolhido || materiaAtual?.topicos[0]?.id || "";
 
   const conteudo = useMemo(
     () => ({ tipo, frente, verso, enunciado, alternativas, correta, explicacao }),
@@ -159,15 +185,15 @@ function Formulario() {
       if (criando === "materia") {
         const novaId = await criarMateria(supabase, nome);
         recarregar();
-        setMateriaId(novaId);
+        setMateriaEscolhida(novaId);
         // Matéria nova nasce sem tópicos: o seletor de tópico fica vazio até
         // ela criar o primeiro, e o botão salvar continua desabilitado.
-        setTopicoId("");
+        setTopicoEscolhido("");
         setToast("Matéria criada");
       } else if (criando === "topico" && materiaId) {
         const novoId = await criarTopico(supabase, materiaId, nome);
         recarregar();
-        setTopicoId(novoId);
+        setTopicoEscolhido(novoId);
         setToast("Tópico criado");
       }
 
@@ -342,8 +368,8 @@ function Formulario() {
               disabled={materias.length === 0}
               onChange={(e) => {
                 const nova = materias.find((m) => m.id === e.target.value);
-                setMateriaId(e.target.value);
-                setTopicoId(nova?.topicos[0]?.id ?? "");
+                setMateriaEscolhida(e.target.value);
+                setTopicoEscolhido(nova?.topicos[0]?.id ?? "");
               }}
             >
               {materias.length === 0 && <option value="">Nenhuma matéria</option>}
@@ -375,7 +401,7 @@ function Formulario() {
               id="topico"
               className={styles.select}
               value={topicoId}
-              onChange={(e) => setTopicoId(e.target.value)}
+              onChange={(e) => setTopicoEscolhido(e.target.value)}
               disabled={!materiaAtual || materiaAtual.topicos.length === 0}
             >
               {(!materiaAtual || materiaAtual.topicos.length === 0) && (

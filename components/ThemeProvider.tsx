@@ -4,8 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -42,27 +41,49 @@ export const themeInitScript = `
 })();
 `;
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Começa em "light" só para o primeiro render do React bater com o HTML
-  // do servidor. O valor real é lido do DOM logo abaixo, no efeito.
-  const [theme, setTheme] = useState<Theme>("light");
+/**
+ * O tema não mora em estado do React: mora no atributo data-theme do <html>,
+ * escrito pelo script acima antes de o React existir.
+ *
+ * Duplicar isso num useState criaria duas fontes de verdade que precisam ser
+ * sincronizadas — que era o que o efeito antigo fazia, e por isso o React
+ * reclamava de render em cascata. Aqui o DOM é a única fonte, e o
+ * useSyncExternalStore apenas o observa.
+ */
+const ouvintes = new Set<() => void>();
 
-  useEffect(() => {
-    const applied = document.documentElement.getAttribute("data-theme");
-    setTheme(applied === "dark" ? "dark" : "light");
-  }, []);
+function assinarTema(aoMudar: () => void) {
+  ouvintes.add(aoMudar);
+  return () => {
+    ouvintes.delete(aoMudar);
+  };
+}
+
+function lerTema(): Theme {
+  return document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
+}
+
+/** No servidor não há DOM. O script de inicialização corrige no navegador. */
+function lerTemaNoServidor(): Theme {
+  return "light";
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const theme = useSyncExternalStore(assinarTema, lerTema, lerTemaNoServidor);
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => {
-      const next: Theme = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Navegador com storage bloqueado: o tema vale só para esta sessão.
-      }
-      return next;
-    });
+    const next: Theme = lerTema() === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Navegador com storage bloqueado: o tema vale só para esta sessão.
+    }
+
+    ouvintes.forEach((avisar) => avisar());
   }, []);
 
   return (

@@ -58,6 +58,15 @@
   border: 1px solid var(--ee-line);
   justify-content: space-between;
   gap: var(--ee-space-4);
+  /* A rolagem é da FACE inteira, não do parágrafo.
+     No parágrafo, uma frente de uma linha só já ganhava barra de rolagem: a
+     caixa de linha do texto fica ~1px mais alta que o line-height por causa
+     dos descendentes da fonte, e `overflow-y: auto` só precisa de 1px para
+     aparecer. Na face, o espaço livre é grande e isso não acontece. */
+  /* `hidden auto`: nunca rola na horizontal. Com `overflow-y: auto` sozinho,
+     o eixo X viraria `auto` também e uma palavra comprida traria uma barra
+     horizontal para dentro da carta. */
+  overflow: hidden auto;
 }
 
 .etiqueta {
@@ -76,9 +85,6 @@
   font-weight: var(--ee-weight-medium);
   color: var(--ee-ink);
   text-wrap: pretty;
-  /* Frente longa rola dentro da carta em vez de vazar. */
-  overflow-y: auto;
-  min-height: 0;
 }
 
 .dica {
@@ -93,7 +99,13 @@
   background: var(--ee-primary);
   border: 1px solid var(--ee-primary);
   gap: var(--ee-space-3);
-  overflow: hidden;
+  /* Pela mesma razão da frente: quem rola é a face. O verso é o pior caso de
+     texto longo do app, então aqui a barra realmente aparece — mas só quando
+     o texto passa da altura da carta. */
+  /* `hidden auto`: nunca rola na horizontal. Com `overflow-y: auto` sozinho,
+     o eixo X viraria `auto` também e uma palavra comprida traria uma barra
+     horizontal para dentro da carta. */
+  overflow: hidden auto;
   /* Nasce de costas. Quando o conjunto gira 180°, esta face chega a 0°. */
   transform: rotateY(180deg);
 }
@@ -114,9 +126,6 @@
   line-height: var(--ee-lh-md);
   color: var(--ee-on-primary);
   text-wrap: pretty;
-  /* O verso é o pior caso de texto longo do app: rola dentro da carta. */
-  overflow-y: auto;
-  min-height: 0;
 }
 
 /* ==========================================================================

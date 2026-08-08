@@ -126,6 +126,37 @@ body {
   max-width: var(--ee-measure);
 }
 
+/* ---------- Barras de rolagem ----------
+   O padrão do Windows tem trilho cinza e botões de seta nas pontas — chrome
+   de sistema operacional dentro de uma carta de estudo. Aqui vira um traço
+   fino na cor da borda, e some quando não há o que rolar.
+   Não escondemos por completo: sem nenhuma barra, ela não teria como saber
+   que um verso longo continua abaixo.
+   -------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ee-line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ee-line-strong);
+  border-radius: var(--ee-radius-full);
+}
+
+/* Remove os botões de seta das pontas. */
+::-webkit-scrollbar-button {
+  display: none;
+}
+
 /* ---------- Acessibilidade ---------- */
 .ee-visually-hidden {
   position: absolute;

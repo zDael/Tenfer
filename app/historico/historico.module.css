@@ -27,7 +27,7 @@
   padding: 0 var(--ee-gutter) var(--ee-space-4);
 }
 
-.lista {
+.lista ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -35,6 +35,7 @@
 
 .dia {
   padding: var(--ee-space-3) 0 var(--ee-space-2);
+  font-weight: var(--ee-weight-regular);
   font-family: var(--ee-font-mono);
   font-size: var(--ee-text-xs);
   line-height: var(--ee-lh-xs);

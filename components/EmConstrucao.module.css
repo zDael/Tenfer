@@ -1,0 +1,45 @@
+.tela {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--ee-space-1) var(--ee-gutter) var(--ee-space-8);
+}
+
+.voltar {
+  width: var(--ee-tap-min);
+  height: var(--ee-tap-min);
+  flex: none;
+  margin-left: calc(var(--ee-space-3) * -1);
+  border-radius: var(--ee-radius-lg);
+  color: var(--ee-ink);
+  text-decoration: none;
+  font-size: var(--ee-text-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ee-space-3);
+  padding-bottom: var(--ee-thumb-zone);
+}
+
+.titulo {
+  font-size: var(--ee-text-xl);
+  line-height: var(--ee-lh-xl);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-tight);
+  color: var(--ee-ink);
+}
+
+.texto {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  max-width: var(--ee-measure);
+}

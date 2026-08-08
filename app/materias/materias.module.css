@@ -1,22 +1,25 @@
+/* Tela 2 — Lista de matérias.
+   Cabeçalho fixo, lista rolando por baixo. */
+
 .tela {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--ee-space-4);
-  padding: var(--ee-space-4) var(--ee-gutter);
-  padding-bottom: calc(var(--ee-thumb-zone) + env(safe-area-inset-bottom, 0px));
 }
 
 .cabecalho {
+  flex: none;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--ee-space-4);
-  margin-bottom: var(--ee-space-2);
+  padding: var(--ee-space-2) var(--ee-gutter) var(--ee-space-4);
 }
 
 .eyebrow {
   display: block;
+  min-height: var(--ee-lh-xs);
   font-family: var(--ee-font-mono);
   font-size: var(--ee-text-xs);
   line-height: var(--ee-lh-xs);
@@ -52,38 +55,113 @@
   transform: scale(0.94);
 }
 
-.texto {
+.rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--ee-gutter);
+  padding-bottom: calc(var(--ee-thumb-zone) + env(safe-area-inset-bottom, 0px));
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  padding: var(--ee-space-4);
+  border-radius: var(--ee-radius-lg);
+  border: 1px solid var(--ee-line);
+  background: var(--ee-surface);
+  box-shadow: var(--ee-shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.cardTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ee-space-3);
+}
+
+.cardNome {
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-sm);
+  font-weight: var(--ee-weight-semibold);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+.cardPct {
+  flex: none;
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-sm);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardMeta {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-ink-3);
+}
+
+.vazio,
+.erro {
   font-family: var(--ee-font-read);
   font-size: var(--ee-text-md);
   line-height: var(--ee-lh-md);
-  color: var(--ee-ink-2);
   max-width: var(--ee-measure);
+  padding-top: var(--ee-space-4);
 }
 
-.texto strong {
-  color: var(--ee-ink);
-  font-weight: var(--ee-weight-semibold);
+.vazio {
+  color: var(--ee-ink-2);
+}
+
+.erro {
+  color: var(--ee-incorrect);
 }
 
 .sair {
-  margin-top: auto;
-  height: var(--ee-tap-comfort);
-  border-radius: var(--ee-radius-lg);
-  border: 1px solid var(--ee-line-strong);
-  background: var(--ee-surface);
-  color: var(--ee-ink);
-  font-size: var(--ee-text-base);
-  font-weight: var(--ee-weight-semibold);
-  transition: transform var(--ee-dur-instant) var(--ee-ease-out);
+  align-self: flex-start;
+  margin-top: var(--ee-space-6);
+  min-height: var(--ee-tap-min);
+  padding: 0 var(--ee-space-3);
+  margin-left: calc(var(--ee-space-3) * -1);
+  border: none;
+  border-radius: var(--ee-radius-md);
+  background: transparent;
+  color: var(--ee-ink-3);
+  font-size: var(--ee-text-sm);
+  font-weight: var(--ee-weight-medium);
+  transition: background var(--ee-dur-fast) var(--ee-ease-out);
 }
 
-.sair:active {
-  transform: scale(0.96);
+.sair:hover {
+  background: var(--ee-surface-2);
+  color: var(--ee-ink-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .iconeBotao:active,
-  .sair:active {
+  .card:active {
     transform: none;
   }
 }

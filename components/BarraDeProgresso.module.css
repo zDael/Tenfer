@@ -1,0 +1,12 @@
+.trilha {
+  width: 100%;
+  border-radius: var(--ee-radius-full);
+  background: var(--ee-surface-3);
+  overflow: hidden;
+}
+
+.preenchimento {
+  height: 100%;
+  border-radius: var(--ee-radius-full);
+  background: var(--ee-primary);
+}

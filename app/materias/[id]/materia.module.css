@@ -1,0 +1,301 @@
+/* Tela 3 — Detalhe da matéria. */
+
+.tela {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+  padding: var(--ee-space-1) var(--ee-gutter) var(--ee-space-3);
+}
+
+.voltar {
+  width: var(--ee-tap-min);
+  height: var(--ee-tap-min);
+  /* Encosta o ícone na margem óptica sem perder os 44px de alvo. */
+  margin-left: calc(var(--ee-space-3) * -1);
+  border-radius: var(--ee-radius-lg);
+  color: var(--ee-ink);
+  text-decoration: none;
+  font-size: var(--ee-text-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.voltar:hover {
+  background: var(--ee-surface-2);
+}
+
+.titulo {
+  font-size: var(--ee-text-xl);
+  line-height: var(--ee-lh-xl);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-tight);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+.meta {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-ink-3);
+}
+
+/* ---------- Flashcards / Quiz ---------- */
+
+.acoes {
+  flex: none;
+  display: flex;
+  gap: var(--ee-space-3);
+  padding: 0 var(--ee-gutter) var(--ee-space-4);
+}
+
+.acao {
+  flex: 1;
+  min-height: 96px;
+  padding: var(--ee-space-3);
+  border-radius: var(--ee-radius-lg);
+  border: 1px solid var(--ee-line);
+  background: var(--ee-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--ee-space-3);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.acao:active {
+  transform: scale(0.96);
+}
+
+.acaoDestaque {
+  border-color: var(--ee-primary-line);
+  background: var(--ee-primary-soft);
+}
+
+.acaoDesabilitada {
+  opacity: 0.55;
+  background: var(--ee-surface-2);
+  border-color: var(--ee-line);
+  cursor: not-allowed;
+}
+
+.acaoDesabilitada:active {
+  transform: none;
+}
+
+.acaoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.acaoTitulo {
+  font-size: var(--ee-text-base);
+  font-weight: var(--ee-weight-semibold);
+  color: var(--ee-ink);
+}
+
+.acaoDestaque .acaoTitulo {
+  color: var(--ee-primary);
+}
+
+.acaoDesabilitada .acaoTitulo {
+  color: var(--ee-ink-2);
+}
+
+.acaoContagem {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  color: var(--ee-ink-2);
+}
+
+/* Ícones desenhados em CSS: duas cartas empilhadas e três linhas de lista. */
+
+.iconeCartas {
+  position: relative;
+  width: 30px;
+  height: 23px;
+  display: block;
+}
+
+.iconeCartas i {
+  position: absolute;
+  width: 26px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.iconeCartas i:first-child {
+  left: 0;
+  top: 0;
+  border: 2px solid var(--ee-primary);
+}
+
+.iconeCartas i:last-child {
+  left: 4px;
+  top: 3px;
+  background: var(--ee-primary);
+}
+
+.iconeQuiz {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.iconeQuiz i {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ee-ink-3);
+}
+
+.iconeQuiz i:first-child {
+  width: 22px;
+  background: var(--ee-ink);
+}
+
+.iconeQuiz i:nth-child(2) {
+  width: 16px;
+}
+
+.iconeQuiz i:last-child {
+  width: 19px;
+}
+
+/* ---------- Tópicos ---------- */
+
+.rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--ee-gutter);
+  padding-bottom: calc(var(--ee-thumb-zone) + env(safe-area-inset-bottom, 0px));
+}
+
+/* Gruda no topo enquanto a lista rola, para não perder o contexto. */
+.secao {
+  position: sticky;
+  top: 0;
+  z-index: var(--ee-z-sticky);
+  background: var(--ee-bg);
+  padding: var(--ee-space-2) 0 var(--ee-space-3);
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  font-weight: var(--ee-weight-regular);
+  line-height: var(--ee-lh-xs);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  color: var(--ee-ink-3);
+}
+
+.topicos {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topico {
+  padding: var(--ee-space-3) 0;
+  border-bottom: 1px solid var(--ee-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+}
+
+.topicoTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--ee-space-3);
+}
+
+.topicoNome {
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-base);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+.topicoContagem {
+  flex: none;
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  color: var(--ee-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.segmentos {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.segCheio,
+.segVazio {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--ee-radius-full);
+}
+
+.segCheio {
+  background: var(--ee-correct);
+}
+
+.segVazio {
+  background: var(--ee-surface-3);
+}
+
+.barraTrilha {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--ee-radius-full);
+  background: var(--ee-surface-3);
+  overflow: hidden;
+  display: block;
+}
+
+.barraCheia {
+  display: block;
+  height: 100%;
+  border-radius: var(--ee-radius-full);
+  background: var(--ee-correct);
+}
+
+.vazio,
+.erro {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  max-width: var(--ee-measure);
+  padding: var(--ee-space-4) var(--ee-gutter);
+}
+
+.vazio {
+  color: var(--ee-ink-2);
+  padding-inline: 0;
+}
+
+.erro {
+  color: var(--ee-incorrect);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acao:active {
+    transform: none;
+  }
+}

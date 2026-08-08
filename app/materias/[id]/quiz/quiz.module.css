@@ -1,0 +1,506 @@
+/* Telas 5 e 6 — Quiz e Resultado. */
+
+.tela {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  padding: var(--ee-space-1) var(--ee-gutter) var(--ee-space-3);
+}
+
+.cabecalhoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ee-space-2);
+}
+
+.voltar {
+  width: var(--ee-tap-min);
+  height: var(--ee-tap-min);
+  flex: none;
+  margin-left: calc(var(--ee-space-3) * -1);
+  border-radius: var(--ee-radius-lg);
+  color: var(--ee-ink);
+  text-decoration: none;
+  font-size: var(--ee-text-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.voltar:hover {
+  background: var(--ee-surface-2);
+}
+
+.posicao {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-sm);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.relogio {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--ee-space-2);
+  height: 36px;
+  padding: 0 var(--ee-space-3);
+  border-radius: var(--ee-radius-full);
+  background: var(--ee-surface-2);
+  border: 1px solid var(--ee-line);
+  color: var(--ee-ink-2);
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-sm);
+  font-weight: var(--ee-weight-medium);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background var(--ee-dur-base) var(--ee-ease-out),
+    border-color var(--ee-dur-base) var(--ee-ease-out),
+    color var(--ee-dur-base) var(--ee-ease-out);
+}
+
+.relogio i {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--ee-radius-full);
+  background: currentColor;
+}
+
+/* Tempo curto é âmbar, nunca vermelho: estar com pressa não é erro. */
+.relogioAlerta {
+  background: var(--ee-dontknow-soft);
+  border-color: var(--ee-dontknow-line);
+  color: var(--ee-dontknow);
+}
+
+/* ---------- Corpo ---------- */
+
+.rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-4);
+  padding: 0 var(--ee-gutter) var(--ee-space-3);
+}
+
+.enunciado {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-lg);
+  line-height: var(--ee-lh-lg);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+.alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.alternativa {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  gap: var(--ee-space-3);
+  /* flex-start: em alternativa de três linhas o círculo da letra fica no topo,
+     alinhado à primeira linha, e não boiando no meio do bloco. */
+  align-items: flex-start;
+  padding: var(--ee-space-3);
+  border-radius: var(--ee-radius-md);
+  min-height: 56px;
+  transition:
+    background var(--ee-dur-fast) var(--ee-ease-out),
+    border-color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.alternativa:disabled {
+  cursor: default;
+}
+
+.marca {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: var(--ee-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  font-weight: var(--ee-weight-bold);
+}
+
+.alternativaTexto {
+  flex: 1;
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  text-wrap: pretty;
+}
+
+/* Estado 1: não respondida ainda. */
+.neutra {
+  background: var(--ee-surface-2);
+  border: 1px solid var(--ee-line);
+  color: var(--ee-ink);
+}
+
+.neutra .marca {
+  background: var(--ee-surface);
+  color: var(--ee-ink-2);
+  border: 1px solid var(--ee-line-strong);
+}
+
+/* Estado 2: escolhida, ainda NÃO confirmada. Sem cor de certo ou errado. */
+.escolhida {
+  background: var(--ee-primary-soft);
+  border: 2px solid var(--ee-primary);
+  color: var(--ee-ink);
+}
+
+.escolhida .marca {
+  background: var(--ee-primary);
+  color: var(--ee-on-primary);
+  border: 1px solid var(--ee-primary);
+}
+
+/* Estado 3: revelada. */
+.certa {
+  background: var(--ee-correct-soft);
+  border: 2px solid var(--ee-correct);
+  color: var(--ee-ink);
+}
+
+.certa .marca {
+  background: var(--ee-correct);
+  color: var(--ee-correct-on);
+  border: 1px solid var(--ee-correct);
+}
+
+.errada {
+  background: var(--ee-incorrect-soft);
+  border: 2px solid var(--ee-incorrect);
+  color: var(--ee-ink);
+}
+
+.errada .marca {
+  background: var(--ee-incorrect);
+  color: var(--ee-incorrect-on);
+  border: 1px solid var(--ee-incorrect);
+}
+
+.descartada {
+  background: transparent;
+  border: 1px solid var(--ee-line);
+  color: var(--ee-ink-3);
+}
+
+.descartada .marca {
+  background: transparent;
+  color: var(--ee-ink-3);
+  border: 1px solid var(--ee-line);
+}
+
+/* ---------- Explicação inline ---------- */
+
+.explicacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+  padding: var(--ee-space-4);
+  border-radius: var(--ee-radius-md);
+  background: var(--ee-surface-2);
+  border: 1px solid var(--ee-line);
+}
+
+.explicacaoCerta {
+  background: var(--ee-correct-soft);
+  border-color: var(--ee-correct-line);
+}
+
+.explicacaoTitulo {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-2xs);
+  line-height: var(--ee-lh-2xs);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  color: var(--ee-ink-2);
+}
+
+.explicacaoCerta .explicacaoTitulo {
+  color: var(--ee-correct);
+}
+
+.explicacaoTexto {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape,
+.rodapeResultado {
+  flex: none;
+  padding: var(--ee-space-3) var(--ee-gutter);
+  padding-bottom: calc(var(--ee-space-6) + env(safe-area-inset-bottom, 0px));
+  background: var(--ee-bg);
+  box-shadow: var(--ee-shadow-bar);
+}
+
+.rodapeResultado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+}
+
+.principal,
+.secundario {
+  width: 100%;
+  height: var(--ee-tap-comfort);
+  border-radius: var(--ee-radius-lg);
+  font-size: var(--ee-text-md);
+  font-weight: var(--ee-weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    transform var(--ee-dur-instant) var(--ee-ease-out),
+    background var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.principal {
+  border: none;
+  background: var(--ee-primary);
+  color: var(--ee-on-primary);
+}
+
+.principal:active:not(:disabled) {
+  transform: scale(0.96);
+  background: var(--ee-primary-press);
+}
+
+.principal:disabled {
+  background: var(--ee-surface-3);
+  color: var(--ee-ink-3);
+  cursor: not-allowed;
+}
+
+.secundario {
+  height: var(--ee-tap-min);
+  border: none;
+  background: transparent;
+  color: var(--ee-ink-2);
+  font-size: var(--ee-text-base);
+}
+
+.secundario:hover {
+  background: var(--ee-surface-2);
+}
+
+/* ---------- Resultado ---------- */
+
+.rolagemResultado {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-6);
+  padding: var(--ee-space-2) var(--ee-gutter) var(--ee-space-3);
+}
+
+.placar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+}
+
+.eyebrow {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  font-weight: var(--ee-weight-regular);
+  line-height: var(--ee-lh-xs);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  color: var(--ee-ink-3);
+}
+
+.placarNumeros {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ee-space-3);
+}
+
+.placarValor {
+  font-size: var(--ee-text-3xl);
+  line-height: var(--ee-lh-3xl);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-tight);
+  color: var(--ee-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.placarPct {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-base);
+  color: var(--ee-ink-2);
+}
+
+.segmentos {
+  display: flex;
+  gap: 3px;
+}
+
+.segCerto,
+.segErrado,
+.segNeutro {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--ee-radius-full);
+}
+
+.segCerto {
+  background: var(--ee-correct);
+}
+
+.segErrado {
+  background: var(--ee-incorrect);
+}
+
+.segNeutro {
+  background: var(--ee-surface-3);
+}
+
+.lead {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  text-wrap: pretty;
+}
+
+.revisao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+}
+
+.cardRevisao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  padding: var(--ee-space-4);
+  border-radius: var(--ee-radius-lg);
+  background: var(--ee-surface);
+  border: 1px solid var(--ee-line);
+}
+
+.cardTopo {
+  display: flex;
+  align-items: center;
+  gap: var(--ee-space-2);
+}
+
+.cardNumero {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  color: var(--ee-ink-3);
+}
+
+.selo {
+  font-size: var(--ee-text-xs);
+  font-weight: var(--ee-weight-semibold);
+  padding: 2px var(--ee-space-2);
+  border-radius: var(--ee-radius-xs);
+  background: var(--ee-incorrect-soft);
+  color: var(--ee-incorrect);
+  border: 1px solid var(--ee-incorrect-line);
+}
+
+.cardEnunciado {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+.respostaCerta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-1);
+  padding: var(--ee-space-3);
+  border-radius: var(--ee-radius-md);
+  background: var(--ee-correct-soft);
+  border: 1px solid var(--ee-correct-line);
+}
+
+.respostaCertaTitulo {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-2xs);
+  line-height: var(--ee-lh-2xs);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  color: var(--ee-correct);
+}
+
+.respostaCertaTexto {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+.cardExplicacao {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Avisos ---------- */
+
+.aviso {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  max-width: var(--ee-measure);
+  padding: var(--ee-space-4) var(--ee-gutter);
+}
+
+.avisoGravacao {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-dontknow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .principal:active:not(:disabled) {
+    transform: none;
+  }
+}

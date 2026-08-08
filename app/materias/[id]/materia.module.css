@@ -15,6 +15,36 @@
   padding: var(--ee-space-1) var(--ee-gutter) var(--ee-space-3);
 }
 
+.cabecalhoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ee-space-2);
+}
+
+.cabecalhoAcoes {
+  display: flex;
+  gap: var(--ee-space-1);
+}
+
+.iconeBotao {
+  width: var(--ee-tap-min);
+  height: var(--ee-tap-min);
+  border-radius: var(--ee-radius-lg);
+  border: none;
+  background: transparent;
+  color: var(--ee-ink-2);
+  font-size: var(--ee-text-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.iconeBotao:hover {
+  background: var(--ee-surface-2);
+}
+
 .voltar {
   width: var(--ee-tap-min);
   height: var(--ee-tap-min);
@@ -294,8 +324,90 @@
   color: var(--ee-incorrect);
 }
 
+/* ---------- Bottom sheets: renomear e excluir ---------- */
+
+.inputSheet {
+  height: var(--ee-tap-comfort);
+  padding: 0 var(--ee-space-4);
+  border-radius: var(--ee-radius-md);
+  border: 1px solid var(--ee-line-strong);
+  background: var(--ee-surface);
+  color: var(--ee-ink);
+  font-family: var(--ee-font-read);
+  /* 16px+ evita o zoom do iOS ao focar. */
+  font-size: var(--ee-text-md);
+  transition: border-color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.inputSheet:focus {
+  border-color: var(--ee-primary);
+}
+
+.rotuloSheet {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-ink-2);
+}
+
+.erroSheet {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-incorrect);
+}
+
+.salvarSheet,
+.excluirSheet {
+  height: var(--ee-tap-comfort);
+  border: none;
+  border-radius: var(--ee-radius-lg);
+  font-size: var(--ee-text-md);
+  font-weight: var(--ee-weight-semibold);
+  transition: transform var(--ee-dur-instant) var(--ee-ease-out);
+}
+
+.salvarSheet {
+  background: var(--ee-primary);
+  color: var(--ee-on-primary);
+}
+
+.excluirSheet {
+  background: var(--ee-incorrect);
+  color: var(--ee-incorrect-on);
+}
+
+.salvarSheet:active:not(:disabled),
+.excluirSheet:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.salvarSheet:disabled,
+.excluirSheet:disabled {
+  background: var(--ee-surface-3);
+  color: var(--ee-ink-3);
+  cursor: not-allowed;
+}
+
+/* Aviso de exclusão: leitura de propósito, não UI comprimida — é a hora de
+   ela ler com calma o que vai sumir. */
+.avisoExclusao {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+}
+
+.avisoExclusao strong {
+  color: var(--ee-ink);
+  font-weight: var(--ee-weight-semibold);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .acao:active {
+    transform: none;
+  }
+
+  .salvarSheet:active:not(:disabled),
+  .excluirSheet:active:not(:disabled) {
     transform: none;
   }
 }

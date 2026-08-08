@@ -126,6 +126,33 @@ body {
   max-width: var(--ee-measure);
 }
 
+/* ---------- Toque no mobile ----------
+   O Chrome/Android (e navegadores baseados nele) pinta um retângulo azul
+   translúcido sobre QUALQUER elemento tocável ao ser tocado — é o "quadrado
+   azul de seleção" que aparece ao apertar o flashcard ou um ícone. É um
+   efeito de feedback do próprio navegador, não algo que o app desenhou, e
+   por padrão ele cobre a caixa inteira do elemento, ficando estranho em
+   cima de botões com cantos arredondados e transformações 3D como a carta.
+   Como o app já tem o próprio feedback de toque (o scale() ao pressionar),
+   este aqui só duplica e atrapalha. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Toque longo em botão/link não deve abrir o menu nativo de "Copiar" /
+   "Selecionar tudo" nem marcar o texto como se fosse selecionável — são
+   alvos de ação, não texto para copiar. O conteúdo de leitura (explicação
+   do quiz, enunciado, texto do histórico) continua selecionável normalmente,
+   porque esses não são os elementos que o toque aciona. */
+button,
+a,
+[role="button"],
+[role="radio"] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* ---------- Barras de rolagem ----------
    O padrão do Windows tem trilho cinza e botões de seta nas pontas — chrome
    de sistema operacional dentro de uma carta de estudo. Aqui vira um traço

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { useSession } from "@/components/SessionProvider";
 import type { Database } from "@/lib/supabase/database.types";
@@ -160,6 +160,39 @@ export async function buscarMateria(
   };
 }
 
+export async function renomearMateria(
+  supabase: Supabase,
+  materiaId: string,
+  novoNome: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from("subjects")
+    .update({ name: novoNome.trim() })
+    .eq("id", materiaId);
+
+  if (error) throw error;
+}
+
+/**
+ * Apaga a matéria.
+ *
+ * O `on delete cascade` do schema faz o resto sozinho: tópicos, flashcards,
+ * questões, e qualquer quiz_attempt/flashcard_review ligado a eles somem
+ * junto — de QUALQUER conta, não só da dela. Como o conteúdo é
+ * compartilhado entre contas autenticadas mas o progresso é privado por
+ * RLS, quem chama esta função não consegue nem enxergar o progresso alheio
+ * que está prestes a apagar. Por isso o aviso na tela precisa ser genérico
+ * ("de qualquer conta"), em vez de tentar contar um número que o banco não
+ * deixa ela ver.
+ */
+export async function excluirMateria(
+  supabase: Supabase,
+  materiaId: string,
+): Promise<void> {
+  const { error } = await supabase.from("subjects").delete().eq("id", materiaId);
+  if (error) throw error;
+}
+
 type Estado<T> = { dados: T | null; carregando: boolean; erro: string | null };
 
 const INICIAL = { dados: null, carregando: true, erro: null };
@@ -193,6 +226,7 @@ export function useMaterias() {
 export function useMateria(materiaId: string) {
   const { supabase, session } = useSession();
   const [estado, setEstado] = useState<Estado<MateriaDetalhe>>(INICIAL);
+  const [versao, setVersao] = useState(0);
 
   useEffect(() => {
     if (!session) return;
@@ -209,7 +243,9 @@ export function useMateria(materiaId: string) {
     return () => {
       ativo = false;
     };
-  }, [supabase, session, materiaId]);
+  }, [supabase, session, materiaId, versao]);
 
-  return estado;
+  const recarregar = useCallback(() => setVersao((v) => v + 1), []);
+
+  return { ...estado, recarregar };
 }

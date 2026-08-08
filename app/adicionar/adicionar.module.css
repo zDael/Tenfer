@@ -42,6 +42,18 @@
   transition: opacity var(--ee-dur-base) var(--ee-ease-out);
 }
 
+.linkImportar {
+  align-self: flex-start;
+  font-size: var(--ee-text-sm);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-primary);
+  text-decoration: none;
+}
+
+.linkImportar:hover {
+  text-decoration: underline;
+}
+
 /* ---------- Flashcard / Questão ---------- */
 
 .abas {

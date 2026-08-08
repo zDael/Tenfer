@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { AuthGuard } from "@/components/AuthGuard";
 import { Tela } from "@/components/Tela";
@@ -345,6 +346,10 @@ function Formulario() {
             Rascunho salvo
           </span>
         </div>
+
+        <Link href="/adicionar/importar" className={styles.linkImportar}>
+          ⭱ Importar várias de uma planilha
+        </Link>
 
         <SeletorDeTipo
           tipo={tipo}

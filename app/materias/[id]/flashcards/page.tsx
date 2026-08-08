@@ -92,7 +92,14 @@ function Sessao({ baralho, materiaId }: { baralho: Baralho; materiaId: string })
     // Só responde de carta virada: marcar sem ter visto o verso é engano.
     if (!virada || saindo || !atual || !session) return;
 
+    // Tudo que vamos usar DEPOIS do await é capturado agora.
+    // O `await controles.start` abaixo suspende esta função por ~400ms, e
+    // qualquer re-render nesse meio-tempo (o erro de gravação, por exemplo)
+    // deixaria as variáveis do escopo do render apontando para valores
+    // antigos. Ler daqui em diante só destas constantes elimina a dúvida.
     const carta = atual;
+    const filaAtual = fila;
+
     setSaindo(tipo);
 
     // Grava em segundo plano. A carta não pode esperar a rede para sair —
@@ -118,11 +125,11 @@ function Sessao({ baralho, materiaId }: { baralho: Baralho; materiaId: string })
 
     const proxima =
       tipo === "sei"
-        ? fila.slice(1)
+        ? filaAtual.slice(1)
         : // "Não sei" devolve a carta ao FIM da fila — ela volta ainda nesta
           // sessão. Isto NÃO é repetição espaçada: não há intervalo calculado,
           // nem nota, nem agenda para depois.
-          [...fila.slice(1), carta];
+          [...filaAtual.slice(1), carta];
 
     // Reposiciona com o elemento ainda invisível, para a carta nova não
     // aparecer por um frame no lugar onde a anterior saiu.

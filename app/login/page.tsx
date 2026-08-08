@@ -35,7 +35,14 @@ export default function LoginPage() {
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
-  // Quem já está logada não deve ver o login (ex.: voltou pelo histórico).
+  // Único lugar que decide "tem sessão -> vai para /materias".
+  //
+  // Cobre os dois casos: quem já estava logada e voltou pelo histórico, e
+  // quem acabou de entrar. Navegar aqui, e não dentro do `entrar()`, evita
+  // uma corrida: o `signInWithPassword` resolve antes de o
+  // `onAuthStateChange` atualizar o estado, então um `router.replace` logo
+  // após o login chegaria em /materias com `session` ainda null — o
+  // AuthGuard mandaria de volta para cá e a tela piscaria entre as duas.
   useEffect(() => {
     if (!loading && session) {
       router.replace("/materias");
@@ -58,8 +65,9 @@ export default function LoginPage() {
       return;
     }
 
-    // Sucesso: o onAuthStateChange do SessionProvider já atualizou a sessão.
-    router.replace("/materias");
+    // Deu certo: nada de navegar aqui. O SessionProvider recebe a sessão pelo
+    // onAuthStateChange e o efeito acima leva para /materias. `enviando` fica
+    // true de propósito, para o botão seguir em "Entrando…" até a troca de tela.
   }
 
   return (

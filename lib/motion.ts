@@ -1,5 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { Transition, Variants } from "framer-motion";
-import { useReducedMotion } from "framer-motion";
 
 /**
  * Presets de movimento do Tenfer.
@@ -52,13 +54,43 @@ const reduzidos = {
 } as const satisfies Record<SpringName, Transition>;
 
 /**
- * Devolve o preset certo para a preferência atual do sistema.
+ * "A pessoa pediu menos movimento?"
  *
- * `useReducedMotion` observa a media query em tempo real: se ela mudar nas
- * configurações do aparelho, o componente re-renderiza sozinho.
+ * Não usamos o `useReducedMotion` do Framer Motion aqui. A implementação dele
+ * é `useState(prefersReducedMotion.current)`: lê o valor UMA vez e nunca mais
+ * atualiza (o próprio código traz um TODO admitindo isso). Dois problemas:
+ *
+ *  1. Mudar a preferência no aparelho não muda nada até recarregar a página.
+ *  2. No render do servidor o valor é sempre `false`. Se o primeiro render do
+ *     navegador já devolvesse `true`, o HTML hidratado divergiria do HTML do
+ *     servidor — e atributo que depende disso fica inconsistente.
+ *
+ * Aqui começamos em `false` (igual ao servidor, hidratação limpa) e corrigimos
+ * no efeito, que só roda no navegador. A partir daí acompanhamos mudanças.
+ *
+ * Importante: isto decide apenas QUAIS animações o JavaScript dispara. A parte
+ * estrutural do 3D (perspective, backface-visibility) fica no CSS, com
+ * @media (prefers-reduced-motion: reduce) — o CSS acerta desde o primeiro
+ * pixel, sem depender de hidratação.
  */
+export function useReduzirMovimento(): boolean {
+  const [reduzir, setReduzir] = useState(false);
+
+  useEffect(() => {
+    const consulta = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const aplicar = () => setReduzir(consulta.matches);
+
+    aplicar();
+    consulta.addEventListener("change", aplicar);
+    return () => consulta.removeEventListener("change", aplicar);
+  }, []);
+
+  return reduzir;
+}
+
+/** Devolve o preset certo para a preferência atual do sistema. */
 export function useMotionPreset(nome: SpringName): Transition {
-  const reduzir = useReducedMotion();
+  const reduzir = useReduzirMovimento();
   return reduzir ? reduzidos[nome] : springs[nome];
 }
 
@@ -77,7 +109,7 @@ export const variantesDeTelaReduzidas: Variants = {
 };
 
 export function useVariantesDeTela(): Variants {
-  const reduzir = useReducedMotion();
+  const reduzir = useReduzirMovimento();
   return reduzir ? variantesDeTelaReduzidas : variantesDeTela;
 }
 
@@ -86,7 +118,7 @@ export function useVariantesDeTela(): Variants {
  * Limitado a 8 itens — depois disso a espera do último incomoda mais do que
  * a cascata agrada. Em reduced-motion, tudo entra junto.
  */
-export function atrasoEmCascata(indice: number, reduzir: boolean | null): number {
+export function atrasoEmCascata(indice: number, reduzir: boolean): number {
   if (reduzir) return 0;
   return Math.min(indice, 8) * 0.045;
 }

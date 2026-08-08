@@ -1,0 +1,145 @@
+/* A carta e a virada 3D.
+   Ver os comentários do CartaFlashcard.tsx para o porquê de cada propriedade. */
+
+.cena {
+  /* Reset de <button>: precisa ser botão de verdade para funcionar no teclado,
+     mas não pode parecer nem se comportar como um. */
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+
+  /* O ponto de fuga da rotação. Sem isto o giro achata. */
+  perspective: 1400px;
+}
+
+/* A neutralização do 3D vive na media query nativa, e não num atributo vindo
+   do React, por um motivo concreto: no render do servidor não existe media
+   query, então um atributo desses nasceria errado e só se corrigiria depois da
+   hidratação — tempo suficiente para a carta aparecer quebrada. O CSS acerta
+   desde o primeiro pixel.
+
+   O bloco fica no FIM do arquivo, e não aqui: as regras têm a mesma
+   especificidade das regras base, então quem vem depois vence. Escrito antes,
+   o @media era silenciosamente sobrescrito. */
+
+.giro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Mantém as duas faces em espaço 3D em vez de achatá-las. */
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ee-radius-xl);
+  box-shadow: var(--ee-shadow-card);
+  padding: var(--ee-space-6);
+  display: flex;
+  flex-direction: column;
+  /* Cada face some quando está de costas. */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ---------- Frente ---------- */
+
+.frente {
+  background: var(--ee-surface);
+  border: 1px solid var(--ee-line);
+  justify-content: space-between;
+  gap: var(--ee-space-4);
+}
+
+.etiqueta {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-2xs);
+  line-height: var(--ee-lh-2xs);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  color: var(--ee-ink-3);
+}
+
+.textoFrente {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-2xl);
+  line-height: var(--ee-lh-2xl);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+  /* Frente longa rola dentro da carta em vez de vazar. */
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.dica {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-ink-3);
+}
+
+/* ---------- Verso ---------- */
+
+.verso {
+  background: var(--ee-primary);
+  border: 1px solid var(--ee-primary);
+  gap: var(--ee-space-3);
+  overflow: hidden;
+  /* Nasce de costas. Quando o conjunto gira 180°, esta face chega a 0°. */
+  transform: rotateY(180deg);
+}
+
+.etiquetaVerso {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-2xs);
+  line-height: var(--ee-lh-2xs);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  /* Derivado do token, em vez de um branco translúcido inventado. */
+  color: color-mix(in srgb, var(--ee-on-primary) 62%, transparent);
+}
+
+.textoVerso {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-on-primary);
+  text-wrap: pretty;
+  /* O verso é o pior caso de texto longo do app: rola dentro da carta. */
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* ==========================================================================
+   Movimento reduzido — desmonta o cenário 3D
+   ==========================================================================
+   Sem estas três regras a virada em crossfade quebra: o verso continuaria
+   nascendo em rotateY(180deg) com a face de trás escondida, ou seja, ficaria
+   INVISÍVEL por mais que a opacidade subisse para 1.
+
+   Precisa vir depois das regras base — mesma especificidade, quem vem por
+   último vence. */
+
+@media (prefers-reduced-motion: reduce) {
+  .cena {
+    perspective: none;
+  }
+
+  .face {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+
+  .verso {
+    transform: none;
+  }
+}

@@ -1,0 +1,265 @@
+/* Tela 4 — Flashcard.
+   Cabeçalho fino, carta ocupando o meio, ações na zona do polegar. */
+
+.tela {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--ee-space-2);
+  padding: var(--ee-space-1) var(--ee-gutter) 0;
+}
+
+.voltar {
+  width: var(--ee-tap-min);
+  height: var(--ee-tap-min);
+  flex: none;
+  margin-left: calc(var(--ee-space-3) * -1);
+  border-radius: var(--ee-radius-lg);
+  color: var(--ee-ink);
+  text-decoration: none;
+  font-size: var(--ee-text-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.voltar:hover {
+  background: var(--ee-surface-2);
+}
+
+.medidor {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+}
+
+.medidorTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ee-space-3);
+}
+
+.posicao {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-sm);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Altura reservada mesmo vazio, para a barra não subir e descer. */
+.rever {
+  min-height: var(--ee-lh-xs);
+  font-size: var(--ee-text-xs);
+  line-height: var(--ee-lh-xs);
+  color: var(--ee-ink-3);
+}
+
+/* ---------- Mesa e pilha ---------- */
+
+.mesa {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ee-space-4) var(--ee-gutter) var(--ee-space-2);
+}
+
+.pilha {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Teto para não virar um retângulo estranho em tela alta; piso para o verso
+     longo não esmagar num aparelho baixo. */
+  max-height: 404px;
+  min-height: 260px;
+}
+
+/* Cartas decorativas: dão a sensação de baralho com profundidade. */
+.sombra1,
+.sombra2 {
+  position: absolute;
+  height: 100%;
+  border-radius: var(--ee-radius-xl);
+  background: var(--ee-surface);
+  border: 1px solid var(--ee-line);
+  display: block;
+}
+
+.sombra1 {
+  left: 7px;
+  right: 7px;
+  top: 8px;
+  opacity: 0.75;
+}
+
+.sombra2 {
+  left: 14px;
+  right: 14px;
+  top: 16px;
+  opacity: 0.5;
+}
+
+.cartaAtiva {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  padding: var(--ee-space-2) var(--ee-gutter);
+  padding-bottom: calc(var(--ee-space-6) + env(safe-area-inset-bottom, 0px));
+}
+
+.botoes {
+  display: flex;
+  gap: var(--ee-space-3);
+  transition: opacity var(--ee-dur-base) var(--ee-ease-out);
+}
+
+.botao {
+  flex: 1;
+  height: var(--ee-tap-comfort);
+  border-radius: var(--ee-radius-lg);
+  font-size: var(--ee-text-md);
+  font-weight: var(--ee-weight-semibold);
+  transition: transform var(--ee-dur-instant) var(--ee-ease-out);
+}
+
+.botao:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.botao:disabled {
+  cursor: default;
+}
+
+/* "Não sei" é âmbar-terra, nunca vermelho: não saber não é errar, e a cor
+   não pode punir quem está aprendendo. */
+.naoSei {
+  border: 1px solid var(--ee-dontknow-line);
+  background: var(--ee-dontknow-soft);
+  color: var(--ee-dontknow);
+}
+
+.sei {
+  border: 1px solid var(--ee-know-line);
+  background: var(--ee-know-soft);
+  color: var(--ee-know);
+}
+
+.dica {
+  min-height: var(--ee-lh-sm);
+  text-align: center;
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-ink-3);
+}
+
+.erroSalvar {
+  text-align: center;
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-dontknow);
+}
+
+/* ---------- Fim do baralho ---------- */
+
+.fim {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ee-space-5);
+  padding: 0 var(--ee-gutter);
+  padding-bottom: calc(var(--ee-thumb-zone) + env(safe-area-inset-bottom, 0px));
+}
+
+.fimTitulo {
+  font-size: var(--ee-text-xl);
+  line-height: var(--ee-lh-xl);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-tight);
+  color: var(--ee-ink);
+}
+
+.fimTexto {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  max-width: var(--ee-measure);
+}
+
+.fimAcoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  margin-top: var(--ee-space-2);
+}
+
+.fimPrimario,
+.fimSecundario {
+  height: var(--ee-tap-comfort);
+  border-radius: var(--ee-radius-lg);
+  font-size: var(--ee-text-md);
+  font-weight: var(--ee-weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform var(--ee-dur-instant) var(--ee-ease-out);
+}
+
+.fimPrimario {
+  border: none;
+  background: var(--ee-primary);
+  color: var(--ee-on-primary);
+}
+
+.fimSecundario {
+  border: 1px solid var(--ee-line-strong);
+  background: transparent;
+  color: var(--ee-ink);
+}
+
+.fimPrimario:active,
+.fimSecundario:active {
+  transform: scale(0.96);
+}
+
+.aviso {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  max-width: var(--ee-measure);
+  padding: var(--ee-space-4) var(--ee-gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao:active:not(:disabled),
+  .fimPrimario:active,
+  .fimSecundario:active {
+    transform: none;
+  }
+}

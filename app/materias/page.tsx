@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { AuthGuard } from "@/components/AuthGuard";
 import { useSession } from "@/components/SessionProvider";
 import { Tela } from "@/components/Tela";
@@ -11,7 +11,11 @@ import { BarraDeProgresso } from "@/components/BarraDeProgresso";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useTheme } from "@/components/ThemeProvider";
 import { useMaterias, type MateriaResumo } from "@/lib/data/materias";
-import { atrasoEmCascata, useMotionPreset } from "@/lib/motion";
+import {
+  atrasoEmCascata,
+  useMotionPreset,
+  useReduzirMovimento,
+} from "@/lib/motion";
 import { resumirConteudo } from "@/lib/progresso";
 import styles from "./materias.module.css";
 
@@ -124,7 +128,7 @@ function CardDeMateria({
   materia: MateriaResumo;
   indice: number;
 }) {
-  const reduzir = useReducedMotion();
+  const reduzir = useReduzirMovimento();
   const transicao = useMotionPreset("ui");
 
   return (

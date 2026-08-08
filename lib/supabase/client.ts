@@ -1,4 +1,5 @@
 import { createBrowserClient } from "@supabase/ssr";
+import type { Database } from "./database.types";
 
 /**
  * Cliente do Supabase para o NAVEGADOR.
@@ -37,7 +38,11 @@ export function createClient() {
     );
   }
 
-  return createBrowserClient(
+  // O <Database> vem de database.types.ts, gerado a partir do schema real.
+  // Com ele o TypeScript conhece as colunas: `.from("subjects")` já sabe que
+  // existe `order_index` e que não existe `order`, e erra no editor em vez de
+  // devolver undefined em produção.
+  return createBrowserClient<Database>(
     configurado ? url! : "https://placeholder.supabase.co",
     configurado ? anonKey! : "placeholder-anon-key",
   );

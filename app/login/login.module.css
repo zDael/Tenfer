@@ -1,0 +1,132 @@
+/* Tela 1 — Login.
+   Conteúdo centrado verticalmente, ação primária na zona do polegar. */
+
+.tela {
+  flex: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ee-space-8);
+  padding: var(--ee-space-8) var(--ee-gutter);
+  padding-bottom: calc(var(--ee-space-8) + env(safe-area-inset-bottom, 0px));
+}
+
+.topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+}
+
+.marca {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--ee-radius-xl);
+  background: var(--ee-primary);
+  color: var(--ee-on-primary);
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-2xl);
+  font-weight: var(--ee-weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--ee-space-2);
+}
+
+.titulo {
+  font-size: var(--ee-text-xl);
+  line-height: var(--ee-lh-xl);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-tight);
+  color: var(--ee-ink);
+}
+
+.subtitulo {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  max-width: var(--ee-measure);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-4);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+}
+
+.rotulo {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink-2);
+}
+
+.input {
+  height: var(--ee-tap-comfort);
+  padding: 0 var(--ee-space-4);
+  border-radius: var(--ee-radius-md);
+  border: 1px solid var(--ee-line-strong);
+  background: var(--ee-surface);
+  color: var(--ee-ink);
+  /* 16px é o mínimo que evita o iOS dar zoom ao focar o campo. */
+  font-size: var(--ee-text-base);
+  transition: border-color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.input:focus {
+  border-color: var(--ee-primary);
+}
+
+.input:disabled {
+  background: var(--ee-surface-2);
+  color: var(--ee-ink-3);
+}
+
+/* Ocupa altura fixa mesmo vazio, para o botão não pular quando o erro surge. */
+.erro {
+  min-height: var(--ee-lh-sm);
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-incorrect);
+}
+
+.botao {
+  height: var(--ee-tap-comfort);
+  border: none;
+  border-radius: var(--ee-radius-lg);
+  background: var(--ee-primary);
+  color: var(--ee-on-primary);
+  font-size: var(--ee-text-md);
+  font-weight: var(--ee-weight-semibold);
+  transition:
+    transform var(--ee-dur-instant) var(--ee-ease-out),
+    background var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.botao:hover:not(:disabled) {
+  background: var(--ee-primary-hover);
+}
+
+.botao:active:not(:disabled) {
+  transform: scale(0.96);
+  background: var(--ee-primary-press);
+}
+
+.botao:disabled {
+  background: var(--ee-surface-3);
+  color: var(--ee-ink-3);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao:active:not(:disabled) {
+    transform: none;
+  }
+}

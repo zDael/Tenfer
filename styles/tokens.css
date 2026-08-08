@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Estuda Enfermagem — Design Tokens
+   CSS custom properties. Prontos para Next.js + Tailwind (v4: @theme inline).
+   Base de fonte: 16px. Escala de espaço: múltiplos de 4px.
+   ========================================================================== */
+
+:root {
+  /* ---------- Superfícies e texto (tema claro) ---------- */
+  --ee-bg: #FAF8F4;              /* fundo do app — papel morno, não branco clínico */
+  --ee-surface: #FFFFFF;         /* cards, campos */
+  --ee-surface-2: #F2EFE8;       /* superfície recuada: alternativa não respondida, chips */
+  --ee-surface-3: #E9E5DB;       /* trilha de progresso, divisores cheios */
+  --ee-ink: #16171A;             /* texto principal — 15.9:1 sobre --ee-bg */
+  --ee-ink-2: #4A4D52;           /* texto secundário — 8.1:1 */
+  --ee-ink-3: #7C7F86;           /* texto terciário / placeholder — 4.6:1 */
+  --ee-line: #E3DED3;            /* borda padrão */
+  --ee-line-strong: #C9C1B0;     /* borda de campo, borda ativa */
+
+  /* ---------- Marca ---------- */
+  --ee-primary: #3D3470;         /* índigo-ameixa: calmo, alto contraste, não hospitalar */
+  --ee-primary-hover: #2E2757;
+  --ee-primary-press: #241E45;
+  --ee-primary-soft: #ECEAF7;    /* fundo de estado selecionado */
+  --ee-primary-line: #C3BCE6;
+  --ee-on-primary: #FFFFFF;
+
+  /* ---------- Estados semânticos ---------- */
+  --ee-correct: #216B4E;         /* verde floresta dessaturado, longe do verde-hospital */
+  --ee-correct-soft: #E2F0E8;
+  --ee-correct-line: #96C4AE;
+  --ee-correct-on: #FFFFFF;
+
+  --ee-incorrect: #A83A2B;       /* tijolo quente, não vermelho de alarme */
+  --ee-incorrect-soft: #FAE9E5;
+  --ee-incorrect-line: #DFA79B;
+  --ee-incorrect-on: #FFFFFF;
+
+  --ee-neutral: #7C7F86;         /* não respondido / sem dados */
+  --ee-neutral-soft: #F2EFE8;
+  --ee-neutral-line: #D8D2C6;
+
+  /* Flashcard: "sei" herda do acerto, "não sei" é âmbar-terra — nunca vermelho.
+     Não saber não é errar; a cor não pode punir. */
+  --ee-know: #216B4E;
+  --ee-know-soft: #E2F0E8;
+  --ee-know-line: #96C4AE;
+  --ee-dontknow: #8F5514;
+  --ee-dontknow-soft: #FAEEDC;
+  --ee-dontknow-line: #DFBB86;
+
+  /* ---------- Foco (acessibilidade de teclado) ---------- */
+  --ee-focus: #5B4FCF;
+  --ee-focus-ring: 0 0 0 2px var(--ee-bg), 0 0 0 5px var(--ee-focus);
+  --ee-focus-width: 3px;
+  --ee-focus-offset: 2px;
+
+  /* ---------- Tipografia ---------- */
+  --ee-font-ui: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ee-font-read: "Literata", ui-serif, Georgia, serif;  /* blocos longos: enunciado, verso, explicação */
+  --ee-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ee-text-2xs: 0.6875rem;  --ee-lh-2xs: 1rem;      /* 11 / 16 — rótulo de tab */
+  --ee-text-xs:  0.75rem;    --ee-lh-xs:  1.125rem;  /* 12 / 18 — metadados, eyebrow */
+  --ee-text-sm:  0.875rem;   --ee-lh-sm:  1.3125rem; /* 14 / 21 — legenda, ajuda */
+  --ee-text-base:1rem;       --ee-lh-base:1.5rem;    /* 16 / 24 — UI, botão, item de lista */
+  --ee-text-md:  1.0625rem;  --ee-lh-md:  1.75rem;   /* 17 / 28 — LEITURA: alternativa, explicação */
+  --ee-text-lg:  1.25rem;    --ee-lh-lg:  1.875rem;  /* 20 / 30 — enunciado da questão */
+  --ee-text-xl:  1.5rem;     --ee-lh-xl:  2rem;      /* 24 / 32 — título de tela */
+  --ee-text-2xl: 1.875rem;   --ee-lh-2xl: 2.25rem;   /* 30 / 36 — frente do flashcard */
+  --ee-text-3xl: 2.375rem;   --ee-lh-3xl: 2.625rem;  /* 38 / 42 — placar do resultado */
+
+  --ee-weight-regular: 400;
+  --ee-weight-medium: 500;
+  --ee-weight-semibold: 600;
+  --ee-weight-bold: 700;
+
+  --ee-track-tight: -0.02em;   /* títulos grandes */
+  --ee-track-normal: 0;
+  --ee-track-wide: 0.06em;     /* eyebrow em caixa alta */
+
+  --ee-measure: 34ch;          /* largura máxima confortável de leitura em 375px */
+
+  /* ---------- Espaçamento ---------- */
+  --ee-space-0: 0;
+  --ee-space-1: 0.25rem;  /* 4  */
+  --ee-space-2: 0.5rem;   /* 8  */
+  --ee-space-3: 0.75rem;  /* 12 */
+  --ee-space-4: 1rem;     /* 16 — gutter padrão da tela */
+  --ee-space-5: 1.25rem;  /* 20 */
+  --ee-space-6: 1.5rem;   /* 24 */
+  --ee-space-8: 2rem;     /* 32 */
+  --ee-space-10: 2.5rem;  /* 40 */
+  --ee-space-12: 3rem;    /* 48 */
+  --ee-space-16: 4rem;    /* 64 */
+
+  --ee-gutter: var(--ee-space-4);       /* margem lateral da tela */
+  --ee-thumb-zone: 6.5rem;              /* 104px inferiores reservados à zona do polegar */
+  --ee-tap-min: 2.75rem;                /* 44px — alvo mínimo, sem exceções */
+  --ee-tap-comfort: 3.25rem;            /* 52px — ações primárias, uso em pé */
+
+  /* ---------- Raio ---------- */
+  --ee-radius-xs: 0.375rem;  /* 6  — badge */
+  --ee-radius-sm: 0.5rem;    /* 8  — chip, tag */
+  --ee-radius-md: 0.75rem;   /* 12 — input, alternativa */
+  --ee-radius-lg: 1rem;      /* 16 — card, botão */
+  --ee-radius-xl: 1.5rem;    /* 24 — flashcard, bottom sheet */
+  --ee-radius-full: 999px;
+
+  /* ---------- Sombras ---------- */
+  /* Sombras quentes (matiz do papel), nunca cinza puro. */
+  --ee-shadow-none: none;
+  --ee-shadow-sm: 0 1px 2px rgba(41, 34, 20, 0.06), 0 1px 1px rgba(41, 34, 20, 0.04);
+  --ee-shadow-md: 0 2px 4px rgba(41, 34, 20, 0.06), 0 4px 12px rgba(41, 34, 20, 0.07);
+  --ee-shadow-lg: 0 8px 16px rgba(41, 34, 20, 0.08), 0 16px 32px rgba(41, 34, 20, 0.08);
+  --ee-shadow-card: 0 1px 2px rgba(41, 34, 20, 0.05), 0 8px 24px rgba(41, 34, 20, 0.07);
+  --ee-shadow-bar: 0 -1px 0 var(--ee-line), 0 -8px 24px rgba(41, 34, 20, 0.05);
+
+  /* ---------- Movimento: durações ---------- */
+  --ee-dur-instant: 90ms;   /* pressionar: escala do botão, ripple de toque */
+  --ee-dur-fast: 160ms;     /* mudança de cor, opacidade, revelar chip */
+  --ee-dur-base: 260ms;     /* transição de tela, expandir/recolher */
+  --ee-dur-slow: 420ms;     /* virada do flashcard, entrada de sheet */
+  --ee-dur-stagger: 45ms;   /* atraso entre itens de uma lista em cascata */
+
+  /* ---------- Movimento: easings CSS (fallback fora do Framer Motion) ---------- */
+  --ee-ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* aproxima spring-ui */
+  --ee-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ee-ease-spring: cubic-bezier(0.34, 1.4, 0.36, 1); /* overshoot leve */
+
+  /* ---------- Movimento: presets de spring (Framer Motion) ----------
+     Uso: transition={{ type: "spring", stiffness: X, damping: Y, mass: Z }}
+     Os valores abaixo são os mesmos expostos em springs.ts / motion.ts.        */
+
+  /* tap — feedback de toque. scale 1 → 0.96. Assenta em ~110ms, sem overshoot. */
+  --ee-spring-tap: 700, 30, 0.6;              /* stiffness, damping, mass */
+  --ee-spring-tap-stiffness: 700;
+  --ee-spring-tap-damping: 30;
+  --ee-spring-tap-mass: 0.6;
+
+  /* ui — seleção de alternativa, chip, toggle, badge. Firme e curto. */
+  --ee-spring-ui-stiffness: 420;
+  --ee-spring-ui-damping: 34;
+  --ee-spring-ui-mass: 1;
+
+  /* screen — troca de tela (x: 24 → 0, opacity 0 → 1). Nunca corte seco. */
+  --ee-spring-screen-stiffness: 300;
+  --ee-spring-screen-damping: 32;
+  --ee-spring-screen-mass: 1;
+
+  /* flip — virada 3D do flashcard (rotateY 0 → 180). Peso de carta física. */
+  --ee-spring-flip-stiffness: 220;
+  --ee-spring-flip-damping: 24;
+  --ee-spring-flip-mass: 1.1;
+
+  /* deck — carta saindo/entrando do baralho após Sei / Não sei. */
+  --ee-spring-deck-stiffness: 340;
+  --ee-spring-deck-damping: 30;
+  --ee-spring-deck-mass: 0.9;
+
+  /* sheet — bottom sheet e teclado de conteúdo. Sem quique. */
+  --ee-spring-sheet-stiffness: 340;
+  --ee-spring-sheet-damping: 38;
+  --ee-spring-sheet-mass: 1;
+
+  /* pop — revelar acerto/erro, contador de resultado. Overshoot perceptível. */
+  --ee-spring-pop-stiffness: 500;
+  --ee-spring-pop-damping: 18;
+  --ee-spring-pop-mass: 0.8;
+
+  /* progress — barra de progresso e timer. Sem overshoot (barra não pode ultrapassar). */
+  --ee-spring-progress-stiffness: 180;
+  --ee-spring-progress-damping: 30;
+  --ee-spring-progress-mass: 1;
+
+  /* ---------- Camadas ---------- */
+  --ee-z-base: 0;
+  --ee-z-sticky: 10;
+  --ee-z-tabbar: 20;
+  --ee-z-sheet: 30;
+  --ee-z-toast: 40;
+}
+
+/* ==========================================================================
+   Tema escuro — mesma semântica, superfícies mornas (não azuladas).
+   Aplicar em <html data-theme="dark"> ou via prefers-color-scheme.
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --ee-bg: #131417;
+  --ee-surface: #1B1D21;
+  --ee-surface-2: #24272C;
+  --ee-surface-3: #2E3238;
+  --ee-ink: #F2F0EC;
+  --ee-ink-2: #ADB0B6;
+  --ee-ink-3: #7E828A;
+  --ee-line: #2E3238;
+  --ee-line-strong: #434850;
+
+  --ee-primary: #A79BF5;
+  --ee-primary-hover: #B8AEF8;
+  --ee-primary-press: #9488EE;
+  --ee-primary-soft: #232141;
+  --ee-primary-line: #3D3870;
+  --ee-on-primary: #17142E;
+
+  --ee-correct: #6FCFA5;
+  --ee-correct-soft: #14291F;
+  --ee-correct-line: #2E5744;
+  --ee-correct-on: #0C1E16;
+
+  --ee-incorrect: #F09080;
+  --ee-incorrect-soft: #2A1815;
+  --ee-incorrect-line: #58302A;
+  --ee-incorrect-on: #2A0F0A;
+
+  --ee-neutral: #8A8E96;
+  --ee-neutral-soft: #24272C;
+  --ee-neutral-line: #3A3E45;
+
+  --ee-know: #6FCFA5;
+  --ee-know-soft: #14291F;
+  --ee-know-line: #2E5744;
+  --ee-dontknow: #E0A85C;
+  --ee-dontknow-soft: #2A1F12;
+  --ee-dontknow-line: #5A4326;
+
+  --ee-focus: #9F95FF;
+  --ee-focus-ring: 0 0 0 2px var(--ee-bg), 0 0 0 5px var(--ee-focus);
+
+  --ee-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ee-shadow-md: 0 2px 4px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+  --ee-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4), 0 16px 32px rgba(0, 0, 0, 0.45);
+  --ee-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --ee-shadow-bar: 0 -1px 0 var(--ee-line), 0 -8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Acessibilidade
+   ========================================================================== */
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: var(--ee-focus-width) solid var(--ee-focus);
+  outline-offset: var(--ee-focus-offset);
+  border-radius: var(--ee-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Springs viram fades curtos; a virada 3D vira crossfade. Nunca corte seco. */
+  :root {
+    --ee-dur-instant: 1ms;
+    --ee-dur-fast: 80ms;
+    --ee-dur-base: 120ms;
+    --ee-dur-slow: 140ms;
+    --ee-dur-stagger: 0ms;
+  }
+}

@@ -35,6 +35,9 @@ yarn-error.log*
 # ...menos o modelo sem segredos, que precisa ir para o Git.
 !.env.local.example
 
+# sql gerado por npm run db:bundle (derivado, não é fonte)
+supabase/_bundle.sql
+
 # vercel
 .vercel
 

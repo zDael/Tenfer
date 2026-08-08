@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AuthGuard } from "@/components/AuthGuard";
 import { Tela } from "@/components/Tela";
+import { TabBar } from "@/components/TabBar";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useMateria, type TopicoResumo } from "@/lib/data/materias";
 import { resumirConteudo } from "@/lib/progresso";
@@ -13,6 +14,7 @@ export default function MateriaPage() {
   return (
     <AuthGuard>
       <DetalheDaMateria />
+      <TabBar />
     </AuthGuard>
   );
 }

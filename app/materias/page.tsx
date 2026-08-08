@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { AuthGuard } from "@/components/AuthGuard";
 import { useSession } from "@/components/SessionProvider";
 import { Tela } from "@/components/Tela";
+import { TabBar } from "@/components/TabBar";
 import { BarraDeProgresso } from "@/components/BarraDeProgresso";
 import { ScreenLoader } from "@/components/ScreenLoader";
 import { useTheme } from "@/components/ThemeProvider";
@@ -23,6 +24,7 @@ export default function MateriasPage() {
   return (
     <AuthGuard>
       <ListaDeMaterias />
+      <TabBar />
     </AuthGuard>
   );
 }

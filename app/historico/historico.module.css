@@ -1,0 +1,116 @@
+/* Tela 7 — Histórico. */
+
+.tela {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho {
+  flex: none;
+  padding: var(--ee-space-2) var(--ee-gutter) var(--ee-space-3);
+}
+
+.titulo {
+  font-size: var(--ee-text-xl);
+  line-height: var(--ee-lh-xl);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-tight);
+  color: var(--ee-ink);
+}
+
+.rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--ee-gutter) var(--ee-space-4);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dia {
+  padding: var(--ee-space-3) 0 var(--ee-space-2);
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  line-height: var(--ee-lh-xs);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  color: var(--ee-ink-3);
+}
+
+.linha {
+  display: flex;
+  gap: var(--ee-space-3);
+  align-items: center;
+  min-height: 64px;
+  padding: var(--ee-space-3) 0;
+  border-bottom: 1px solid var(--ee-line);
+}
+
+.esquerda {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.assunto {
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-base);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink);
+  text-wrap: pretty;
+}
+
+.materia {
+  font-size: var(--ee-text-xs);
+  line-height: var(--ee-lh-xs);
+  color: var(--ee-ink-3);
+}
+
+.direita {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.nota,
+.notaVazia {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-base);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.notaBoa {
+  color: var(--ee-correct);
+}
+
+.notaVazia {
+  color: var(--ee-ink-3);
+}
+
+.detalhe {
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-2xs);
+  line-height: var(--ee-lh-2xs);
+  color: var(--ee-ink-3);
+}
+
+.aviso {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  max-width: var(--ee-measure);
+  padding-top: var(--ee-space-4);
+}

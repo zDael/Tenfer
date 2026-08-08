@@ -1,0 +1,57 @@
+.barra {
+  flex: none;
+  display: flex;
+  padding: var(--ee-space-2) var(--ee-space-2);
+  padding-bottom: calc(var(--ee-space-5) + env(safe-area-inset-bottom, 0px));
+  background: var(--ee-surface);
+  box-shadow: var(--ee-shadow-bar);
+  z-index: var(--ee-z-tabbar);
+}
+
+.aba {
+  flex: 1;
+  /* 52px: ação primária, alcançável com uma mão e em pé. */
+  min-height: var(--ee-tap-comfort);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ee-space-1);
+  border-radius: var(--ee-radius-md);
+  text-decoration: none;
+  transition: transform var(--ee-dur-instant) var(--ee-ease-out);
+}
+
+.aba:active {
+  transform: scale(0.94);
+}
+
+.marca {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--ee-surface-3);
+  transition: background var(--ee-dur-base) var(--ee-ease-out);
+}
+
+.marcaAtiva {
+  background: var(--ee-primary);
+}
+
+.rotulo {
+  font-size: var(--ee-text-2xs);
+  line-height: var(--ee-lh-2xs);
+  font-weight: var(--ee-weight-medium);
+  color: var(--ee-ink-3);
+  transition: color var(--ee-dur-base) var(--ee-ease-out);
+}
+
+.rotuloAtivo {
+  color: var(--ee-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aba:active {
+    transform: none;
+  }
+}

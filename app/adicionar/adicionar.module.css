@@ -1,0 +1,360 @@
+/* Tela 8 — Adicionar conteúdo. */
+
+.tela {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* Âncora do toast, que é posicionado em relação à tela. */
+  position: relative;
+}
+
+.cabecalho {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  padding: var(--ee-space-2) var(--ee-gutter) var(--ee-space-3);
+}
+
+.cabecalhoTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ee-space-3);
+}
+
+.titulo {
+  font-size: var(--ee-text-xl);
+  line-height: var(--ee-lh-xl);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-tight);
+  color: var(--ee-ink);
+}
+
+/* Aparece e some por opacidade. Nunca ocupa nem devolve espaço, senão o
+   título dançaria a cada pausa na digitação. */
+.rascunho {
+  flex: none;
+  font-size: var(--ee-text-xs);
+  line-height: var(--ee-lh-xs);
+  color: var(--ee-ink-3);
+  transition: opacity var(--ee-dur-base) var(--ee-ease-out);
+}
+
+/* ---------- Flashcard / Questão ---------- */
+
+.abas {
+  position: relative;
+  display: flex;
+  padding: 3px;
+  border-radius: var(--ee-radius-md);
+  background: var(--ee-surface-2);
+  border: 1px solid var(--ee-line);
+}
+
+.pastilha {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: calc(50% - 3px);
+  border-radius: 9px;
+  background: var(--ee-surface);
+  box-shadow: var(--ee-shadow-sm);
+}
+
+.aba {
+  flex: 1;
+  position: relative;
+  height: var(--ee-tap-min);
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  font-size: var(--ee-text-base);
+  font-weight: var(--ee-weight-semibold);
+  color: var(--ee-ink-3);
+  transition: color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.abaAtiva {
+  color: var(--ee-ink);
+}
+
+/* ---------- Corpo ---------- */
+
+.rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-4);
+  padding: var(--ee-space-1) var(--ee-gutter) var(--ee-space-4);
+}
+
+.seletores {
+  display: flex;
+  gap: var(--ee-space-2);
+}
+
+.select {
+  /* flex-basis 0 nos dois: matéria de nome longo não engole o tópico. */
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--ee-tap-min);
+  padding: 0 var(--ee-space-3);
+  border-radius: var(--ee-radius-md);
+  border: 1px solid var(--ee-line-strong);
+  background: var(--ee-surface);
+  color: var(--ee-ink);
+  font-size: var(--ee-text-sm);
+  text-overflow: ellipsis;
+}
+
+.select:disabled {
+  background: var(--ee-surface-2);
+  color: var(--ee-ink-3);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-4);
+}
+
+.campo,
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+}
+
+.blocoTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ee-space-2);
+}
+
+.rotulo {
+  font-size: var(--ee-text-xs);
+  line-height: var(--ee-lh-xs);
+  font-weight: var(--ee-weight-semibold);
+  letter-spacing: var(--ee-track-wide);
+  text-transform: uppercase;
+  color: var(--ee-ink-3);
+}
+
+.ajuda {
+  font-size: var(--ee-text-xs);
+  line-height: var(--ee-lh-xs);
+  color: var(--ee-ink-3);
+  text-align: right;
+}
+
+.textarea {
+  padding: var(--ee-space-3);
+  border-radius: var(--ee-radius-md);
+  border: 1px solid var(--ee-line-strong);
+  background: var(--ee-surface);
+  color: var(--ee-ink);
+  font-family: var(--ee-font-read);
+  /* 16px+ evita o zoom automático do iOS ao focar o campo. */
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  resize: none;
+  transition: border-color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.textarea:focus {
+  border-color: var(--ee-primary);
+}
+
+.textarea::placeholder {
+  color: var(--ee-ink-3);
+}
+
+/* ---------- Alternativas ---------- */
+
+.alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-2);
+}
+
+.linhaAlternativa {
+  display: flex;
+  gap: var(--ee-space-2);
+  align-items: center;
+}
+
+/* O círculo com a letra É o seletor da correta. Não existe radio separado. */
+.letra {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: var(--ee-radius-full);
+  border: 1px solid var(--ee-line-strong);
+  background: var(--ee-surface);
+  color: var(--ee-ink-2);
+  font-family: var(--ee-font-mono);
+  font-size: var(--ee-text-xs);
+  font-weight: var(--ee-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--ee-dur-fast) var(--ee-ease-out),
+    color var(--ee-dur-fast) var(--ee-ease-out),
+    border-color var(--ee-dur-fast) var(--ee-ease-out),
+    transform var(--ee-dur-instant) var(--ee-ease-out);
+}
+
+.letra:active {
+  transform: scale(0.9);
+}
+
+.letraCorreta {
+  background: var(--ee-correct);
+  border-color: var(--ee-correct);
+  color: var(--ee-correct-on);
+}
+
+.inputAlternativa {
+  flex: 1;
+  min-width: 0;
+  height: var(--ee-tap-min);
+  padding: 0 var(--ee-space-3);
+  border-radius: var(--ee-radius-md);
+  border: 1px solid var(--ee-line-strong);
+  background: var(--ee-surface);
+  color: var(--ee-ink);
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-base);
+  transition: border-color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.inputAlternativa:focus {
+  border-color: var(--ee-primary);
+}
+
+.inputCorreta {
+  border-color: var(--ee-correct-line);
+}
+
+.inputAlternativa::placeholder {
+  color: var(--ee-ink-3);
+}
+
+.remover {
+  width: var(--ee-tap-min);
+  height: var(--ee-tap-min);
+  flex: none;
+  border: none;
+  border-radius: var(--ee-radius-md);
+  background: transparent;
+  color: var(--ee-ink-3);
+  font-size: var(--ee-text-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--ee-dur-fast) var(--ee-ease-out),
+    color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.remover:hover:not(:disabled) {
+  background: var(--ee-incorrect-soft);
+  color: var(--ee-incorrect);
+}
+
+.remover:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.adicionar {
+  height: var(--ee-tap-min);
+  border-radius: var(--ee-radius-md);
+  /* Tracejado: é um espaço a preencher, não uma ação de peso. */
+  border: 1px dashed var(--ee-line-strong);
+  background: transparent;
+  color: var(--ee-ink-2);
+  font-size: var(--ee-text-sm);
+  font-weight: var(--ee-weight-semibold);
+  transition:
+    background var(--ee-dur-fast) var(--ee-ease-out),
+    transform var(--ee-dur-instant) var(--ee-ease-out);
+}
+
+.adicionar:hover {
+  background: var(--ee-surface-2);
+}
+
+.adicionar:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Rodapé e avisos ---------- */
+
+.rodape {
+  flex: none;
+  padding: var(--ee-space-3) var(--ee-gutter);
+  padding-bottom: var(--ee-space-4);
+  background: var(--ee-bg);
+  box-shadow: var(--ee-shadow-bar);
+}
+
+.salvar {
+  width: 100%;
+  height: var(--ee-tap-comfort);
+  border: none;
+  border-radius: var(--ee-radius-lg);
+  background: var(--ee-primary);
+  color: var(--ee-on-primary);
+  font-size: var(--ee-text-md);
+  font-weight: var(--ee-weight-semibold);
+  transition:
+    transform var(--ee-dur-instant) var(--ee-ease-out),
+    background var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.salvar:active:not(:disabled) {
+  transform: scale(0.96);
+  background: var(--ee-primary-press);
+}
+
+.salvar:disabled {
+  background: var(--ee-surface-3);
+  color: var(--ee-ink-3);
+  cursor: not-allowed;
+}
+
+.erro {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-incorrect);
+}
+
+.dicaVazia {
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  color: var(--ee-dontknow);
+}
+
+.aviso {
+  font-family: var(--ee-font-read);
+  font-size: var(--ee-text-md);
+  line-height: var(--ee-lh-md);
+  color: var(--ee-ink-2);
+  max-width: var(--ee-measure);
+  padding: var(--ee-space-4) var(--ee-gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letra:active,
+  .adicionar:active,
+  .salvar:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -180,8 +180,8 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 0 var(--ee-gutter);
-  padding-bottom: calc(var(--ee-thumb-zone) + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--ee-gutter) var(--ee-space-4);
+  /* A TabBar ocupa a zona do polegar e fica fora da rolagem. */
 }
 
 /* Gruda no topo enquanto a lista rola, para não perder o contexto. */

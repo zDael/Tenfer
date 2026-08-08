@@ -1,0 +1,17 @@
+.toast {
+  position: absolute;
+  left: var(--ee-gutter);
+  right: var(--ee-gutter);
+  /* Acima da zona do polegar, para não cobrir o botão que ela acabou de tocar
+     nem a barra de navegação. */
+  bottom: calc(var(--ee-thumb-zone) + var(--ee-space-4));
+  z-index: var(--ee-z-toast);
+  padding: var(--ee-space-3) var(--ee-space-4);
+  border-radius: var(--ee-radius-md);
+  background: var(--ee-ink);
+  color: var(--ee-bg);
+  font-size: var(--ee-text-sm);
+  line-height: var(--ee-lh-sm);
+  font-weight: var(--ee-weight-medium);
+  box-shadow: var(--ee-shadow-lg);
+}

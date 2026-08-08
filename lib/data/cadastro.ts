@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { useSession } from "@/components/SessionProvider";
 import type { Database } from "@/lib/supabase/database.types";
@@ -31,6 +31,61 @@ export async function buscarOpcoes(supabase: Supabase): Promise<MateriaOpcao[]> 
       .sort((a, b) => a.order_index - b.order_index)
       .map((t) => ({ id: t.id, nome: t.name })),
   }));
+}
+
+/**
+ * Cria uma matéria e devolve o id, para a tela já selecioná-la.
+ *
+ * `order_index` recebe o próximo número da sequência: as matérias aparecem na
+ * ordem em que foram criadas, e não em ordem alfabética, porque a ordem do
+ * curso não é alfabética.
+ */
+export async function criarMateria(
+  supabase: Supabase,
+  nome: string,
+): Promise<string> {
+  const { data: ultima } = await supabase
+    .from("subjects")
+    .select("order_index")
+    .order("order_index", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const { data, error } = await supabase
+    .from("subjects")
+    .insert({ name: nome.trim(), order_index: (ultima?.order_index ?? 0) + 1 })
+    .select("id")
+    .single();
+
+  if (error) throw error;
+  return data.id;
+}
+
+export async function criarTopico(
+  supabase: Supabase,
+  materiaId: string,
+  nome: string,
+): Promise<string> {
+  const { data: ultimo } = await supabase
+    .from("topics")
+    .select("order_index")
+    .eq("subject_id", materiaId)
+    .order("order_index", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const { data, error } = await supabase
+    .from("topics")
+    .insert({
+      subject_id: materiaId,
+      name: nome.trim(),
+      order_index: (ultimo?.order_index ?? 0) + 1,
+    })
+    .select("id")
+    .single();
+
+  if (error) throw error;
+  return data.id;
 }
 
 export async function salvarFlashcard(
@@ -83,6 +138,11 @@ export function useOpcoes() {
     erro: string | null;
   }>({ dados: null, carregando: true, erro: null });
 
+  // Muda de valor para forçar uma nova busca depois de criar matéria ou
+  // tópico. É mais simples e menos sujeito a erro do que remendar a lista
+  // em memória e torcer para ficar igual ao banco.
+  const [versao, setVersao] = useState(0);
+
   useEffect(() => {
     if (!session) return;
     let ativo = true;
@@ -98,7 +158,9 @@ export function useOpcoes() {
     return () => {
       ativo = false;
     };
-  }, [supabase, session]);
+  }, [supabase, session, versao]);
 
-  return estado;
+  const recarregar = useCallback(() => setVersao((v) => v + 1), []);
+
+  return { ...estado, recarregar };
 }

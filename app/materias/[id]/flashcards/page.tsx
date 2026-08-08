@@ -133,7 +133,12 @@ function Sessao({ baralho, materiaId }: { baralho: Baralho; materiaId: string })
 
     // Reposiciona com o elemento ainda invisível, para a carta nova não
     // aparecer por um frame no lugar onde a anterior saiu.
-    controles.set({ x: 0, rotate: 0, opacity: 0, scale: 0.96 });
+    controles.set({
+      x: 0,
+      rotate: 0,
+      opacity: 0,
+      scale: reduzir ? 1 : 0.96,
+    });
 
     setFila(proxima);
     if (tipo === "naosei") {

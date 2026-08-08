@@ -94,6 +94,31 @@ export function useMotionPreset(nome: SpringName): Transition {
   return reduzir ? reduzidos[nome] : springs[nome];
 }
 
+/**
+ * Entrada padrão de um bloco que aparece: sobe alguns pixels e revela.
+ *
+ * Em movimento reduzido o deslocamento vira zero e sobra só o fade. É por isso
+ * que existe como hook e não como constante: o valor depende da preferência,
+ * e espalhar `initial={{ y: 8 }}` pelas telas deixaria pedaços de movimento
+ * escapando da regra.
+ */
+export function useEntrada(deslocamentoY = 8) {
+  const reduzir = useReduzirMovimento();
+  return {
+    initial: { opacity: 0, y: reduzir ? 0 : deslocamentoY },
+    animate: { opacity: 1, y: 0 },
+  };
+}
+
+/** Entrada com estufada: revelar acerto/erro e o contador do resultado. */
+export function useEntradaPop(escalaInicial = 0.82) {
+  const reduzir = useReduzirMovimento();
+  return {
+    initial: { opacity: 0, scale: reduzir ? 1 : escalaInicial },
+    animate: { opacity: 1, scale: 1 },
+  };
+}
+
 /** Entrada/saída de tela: desliza 24px e some. */
 export const variantesDeTela: Variants = {
   inicial: { opacity: 0, x: 24 },

@@ -20,7 +20,12 @@ import {
   type QuizCarregado,
 } from "@/lib/data/quiz";
 import { formatarTempo, useContagemRegressiva } from "@/lib/useContagemRegressiva";
-import { useMotionPreset } from "@/lib/motion";
+import {
+  useEntrada,
+  useEntradaPop,
+  useMotionPreset,
+  useReduzirMovimento,
+} from "@/lib/motion";
 import styles from "./quiz.module.css";
 
 /** Abaixo disto o relógio vira âmbar. Nunca vermelho: pressa não é erro. */
@@ -294,6 +299,7 @@ function Alternativa({
   onEscolher: () => void;
 }) {
   const transicao = useMotionPreset("ui");
+  const reduzir = useReduzirMovimento();
 
   let estado = styles.neutra;
   let marca = letraDaAlternativa(indice);
@@ -317,7 +323,11 @@ function Alternativa({
         className={`${styles.alternativa} ${estado}`}
         onClick={onEscolher}
         disabled={revelada}
-        animate={{ scale: selecionada && !revelada ? 1.015 : 1 }}
+        // A alternativa escolhida cresce 1,5%. É quase nada de propósito: só o
+        // suficiente para confirmar o toque sem parecer que já respondeu.
+        animate={{
+          scale: !reduzir && selecionada && !revelada ? 1.015 : 1,
+        }}
         transition={transicao}
         aria-pressed={selecionada}
       >
@@ -349,13 +359,13 @@ function Explicacao({
   texto: string | null;
 }) {
   const transicao = useMotionPreset("pop");
+  const entrada = useEntrada();
 
   return (
     <motion.div
       ref={ref}
       className={`${styles.explicacao} ${acertou ? styles.explicacaoCerta : ""}`}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      {...entrada}
       transition={transicao}
       role="status"
     >
@@ -383,6 +393,7 @@ function Resultado({
   aviso: string | null;
 }) {
   const transicao = useMotionPreset("pop");
+  const entradaPlacar = useEntradaPop();
 
   const base = respondidas || quiz.questoes.length;
   const pct = base === 0 ? 0 : Math.round((acertos / base) * 100);
@@ -398,8 +409,7 @@ function Resultado({
           <span className={styles.eyebrow}>Quiz concluído</span>
           <motion.div
             className={styles.placarNumeros}
-            initial={{ opacity: 0, scale: 0.82 }}
-            animate={{ opacity: 1, scale: 1 }}
+            {...entradaPlacar}
             transition={transicao}
           >
             <span className={styles.placarValor}>

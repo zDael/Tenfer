@@ -97,9 +97,64 @@
   gap: var(--ee-space-2);
 }
 
-.select {
-  /* flex-basis 0 nos dois: matéria de nome longo não engole o tópico. */
+/* flex-basis 0 nos dois: matéria de nome longo não engole o tópico. */
+.seletor {
   flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  gap: var(--ee-space-1);
+}
+
+.novo {
+  width: var(--ee-tap-min);
+  height: var(--ee-tap-min);
+  flex: none;
+  border-radius: var(--ee-radius-md);
+  border: 1px dashed var(--ee-line-strong);
+  background: transparent;
+  color: var(--ee-ink-2);
+  font-size: var(--ee-text-lg);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--ee-dur-fast) var(--ee-ease-out),
+    transform var(--ee-dur-instant) var(--ee-ease-out);
+}
+
+.novo:hover:not(:disabled) {
+  background: var(--ee-surface-2);
+}
+
+.novo:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.novo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.inputSheet {
+  height: var(--ee-tap-comfort);
+  padding: 0 var(--ee-space-4);
+  border-radius: var(--ee-radius-md);
+  border: 1px solid var(--ee-line-strong);
+  background: var(--ee-surface);
+  color: var(--ee-ink);
+  font-family: var(--ee-font-read);
+  /* 16px+ evita o zoom do iOS ao focar. */
+  font-size: var(--ee-text-md);
+  transition: border-color var(--ee-dur-fast) var(--ee-ease-out);
+}
+
+.inputSheet:focus {
+  border-color: var(--ee-primary);
+}
+
+.select {
+  flex: 1;
   min-width: 0;
   height: var(--ee-tap-min);
   padding: 0 var(--ee-space-3);
@@ -354,6 +409,7 @@
 @media (prefers-reduced-motion: reduce) {
   .letra:active,
   .adicionar:active,
+  .novo:active:not(:disabled),
   .salvar:active:not(:disabled) {
     transform: none;
   }

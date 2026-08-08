@@ -1,0 +1,39 @@
+.fundo {
+  position: absolute;
+  inset: 0;
+  z-index: var(--ee-z-sheet);
+  /* Escurece o que está atrás sem inventar cor: é a tinta do tema com alfa. */
+  background: color-mix(in srgb, var(--ee-ink) 38%, transparent);
+}
+
+.painel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--ee-z-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ee-space-3);
+  padding: var(--ee-space-3) var(--ee-gutter);
+  padding-bottom: calc(var(--ee-space-6) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--ee-radius-xl) var(--ee-radius-xl) 0 0;
+  background: var(--ee-surface);
+  box-shadow: var(--ee-shadow-lg);
+}
+
+.puxador {
+  width: 36px;
+  height: 4px;
+  border-radius: var(--ee-radius-full);
+  background: var(--ee-line-strong);
+  align-self: center;
+  margin-bottom: var(--ee-space-1);
+}
+
+.titulo {
+  font-size: var(--ee-text-base);
+  line-height: var(--ee-lh-base);
+  font-weight: var(--ee-weight-semibold);
+  color: var(--ee-ink);
+}

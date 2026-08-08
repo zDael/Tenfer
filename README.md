@@ -8,23 +8,26 @@ centralizado numa coluna de 430px.
 
 ---
 
-## Estado atual — etapa 1 de 8
+## Estado atual — as 8 telas estão de pé
 
-Pronto:
+| # | Tela | Rota |
+|---|------|------|
+| 1 | Login | `/login` |
+| 2 | Matérias | `/materias` |
+| 3 | Detalhe da matéria | `/materias/[id]` |
+| 4 | Flashcard | `/materias/[id]/flashcards` |
+| 5 | Quiz | `/materias/[id]/quiz` |
+| 6 | Resultado | mesma rota do quiz, outra fase |
+| 7 | Histórico | `/historico` |
+| 8 | Adicionar | `/adicionar` |
 
-- projeto Next.js 15 com App Router e TypeScript;
-- `tokens.css` integrado sem edições (é a fonte da verdade do design);
-- fontes Archivo / Literata / JetBrains Mono servidas pelo próprio domínio;
-- tema claro/escuro com persistência e sem piscar na carga;
-- migrations do schema + RLS + seed fictício;
-- login por e-mail e senha, rota protegida e logout.
+Ainda não existe:
 
-Ainda não:
-
-- telas 2 a 8 (matérias, tópicos, flashcard, quiz, resultado, histórico, cadastro);
-- `motion.ts` com os presets de spring;
-- recuperação de senha (o botão "Esqueci minha senha" do protótipo ainda não
-  existe aqui — precisa de uma tela de redefinição para não virar botão morto).
+- **recuperação de senha.** O protótipo tem "Esqueci minha senha"; aqui não,
+  porque precisaria de uma tela de redefinição para não virar botão morto.
+- **editar ou apagar** conteúdo já cadastrado. Só dá para criar.
+- **filtrar quiz ou baralho por tópico.** A coluna `topic_id` de
+  `quiz_attempts` já aceita isso; falta a interface.
 
 ---
 
@@ -32,21 +35,52 @@ Ainda não:
 
 ```
 app/
-  layout.tsx           fontes, tokens, providers, shell de 430px
-  page.tsx             decide entre /login e /materias
-  login/               tela 1
-  materias/            provisória, só prova que a rota está protegida
+  layout.tsx              fontes, tokens, providers, shell de 430px
+  page.tsx                decide entre /login e /materias
+  login/                  tela 1
+  materias/               telas 2 e 3
+  materias/[id]/flashcards  tela 4
+  materias/[id]/quiz      telas 5 e 6
+  historico/              tela 7
+  adicionar/              tela 8
 components/
-  SessionProvider      sessão do Supabase em estado do React
-  AuthGuard            redireciona quem não tem sessão (conforto, não segurança)
-  ThemeProvider        claro/escuro + script anti-flash
-  ScreenLoader         espera de tela inteira
-lib/supabase/client.ts cliente do navegador (singleton)
-styles/tokens.css      design system — não editar
+  SessionProvider         sessão do Supabase em estado do React
+  AuthGuard               redireciona quem não tem sessão (conforto, não segurança)
+  ThemeProvider           claro/escuro + script anti-flash
+  Tela                    envelope com a transição de entrada
+  CartaFlashcard          a virada 3D
+  TabBar, Toast, BottomSheet, BarraDeProgresso, ScreenLoader
+lib/
+  motion.ts               presets de spring + regra de movimento reduzido
+  progresso.ts            progresso = cobertura, não acerto
+  alternativas.ts         letras A–H, limites 4 e 8
+  useContagemRegressiva.ts  timer do quiz
+  data/                   uma consulta por tela
+  supabase/client.ts      cliente do navegador (singleton)
+  supabase/database.types.ts  gerado do schema real
+styles/tokens.css         design system — não editar
 supabase/
-  migrations/          schema e políticas de RLS
-  seed.sql             conteúdo fictício para testar layout
+  migrations/             schema e políticas de RLS
+  seed.sql                conteúdo fictício para testar layout
 ```
+
+---
+
+## Decisões de produto embutidas no código
+
+Estão comentadas onde vivem, mas vale a lista:
+
+- **Progresso é cobertura**, não percentual de acerto. Uma barra que cai
+  quando ela erra contradiz o resto do app. `lib/progresso.ts`.
+- **"Não sei" é âmbar**, nunca vermelho, e devolve a carta ao fim da fila da
+  sessão. Não é repetição espaçada: não há intervalo, nota nem agenda.
+- **Quiz é confirma-e-revela.** Selecionar não mostra cor de certo ou errado.
+- **Alternativas sempre por letra**, A a H, nunca por número.
+- **Timer é do quiz inteiro**, 60s por questão, mínimo 120s.
+- **O histórico não pinta nota baixa de vermelho.** Acima de 70% ganha verde;
+  o resto fica em tinta neutra.
+- **Movimento reduzido nunca vira corte seco**: springs viram fades curtos e a
+  virada 3D vira crossfade.
 
 ---
 

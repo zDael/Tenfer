@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
-import { useMotionPreset } from "@/lib/motion";
+import { useMotionPreset, useReduzirMovimento } from "@/lib/motion";
 import styles from "./Toast.module.css";
 
 /**
@@ -25,6 +25,7 @@ export function Toast({
   duracaoEmMs?: number;
 }) {
   const transicao = useMotionPreset("sheet");
+  const reduzir = useReduzirMovimento();
 
   useEffect(() => {
     if (!mensagem) return;
@@ -38,9 +39,9 @@ export function Toast({
         <motion.div
           className={styles.toast}
           role="status"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: reduzir ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 8 }}
+          exit={{ opacity: 0, y: reduzir ? 0 : 8 }}
           transition={transicao}
         >
           {mensagem}

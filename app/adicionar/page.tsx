@@ -13,8 +13,15 @@ import {
   MAX_ALTERNATIVAS,
   MIN_ALTERNATIVAS,
 } from "@/lib/alternativas";
-import { salvarFlashcard, salvarQuestao, useOpcoes } from "@/lib/data/cadastro";
-import { useMotionPreset } from "@/lib/motion";
+import {
+  criarMateria,
+  criarTopico,
+  salvarFlashcard,
+  salvarQuestao,
+  useOpcoes,
+} from "@/lib/data/cadastro";
+import { BottomSheet } from "@/components/BottomSheet";
+import { useEntrada, useMotionPreset } from "@/lib/motion";
 import styles from "./adicionar.module.css";
 
 type Tipo = "flashcard" | "questao";
@@ -36,7 +43,12 @@ export default function AdicionarPage() {
 
 function Formulario() {
   const { supabase, session } = useSession();
-  const { dados: materias, carregando, erro: erroCarga } = useOpcoes();
+  const {
+    dados: materias,
+    carregando,
+    erro: erroCarga,
+    recarregar,
+  } = useOpcoes();
 
   const [tipo, setTipo] = useState<Tipo>("flashcard");
   const [materiaId, setMateriaId] = useState("");
@@ -58,6 +70,11 @@ function Formulario() {
 
   const [mostrarRascunho, setMostrarRascunho] = useState(false);
   const [carimboRascunho, setCarimboRascunho] = useState(0);
+
+  /** Qual painel de criação está aberto, se algum. */
+  const [criando, setCriando] = useState<null | "materia" | "topico">(null);
+  const [nomeNovo, setNomeNovo] = useState("");
+  const [criandoAgora, setCriandoAgora] = useState(false);
 
   const primeiroCampo = useRef<HTMLTextAreaElement | null>(null);
   /** Só começa a salvar rascunho depois que ela digitar algo de verdade. */
@@ -124,6 +141,47 @@ function Formulario() {
     const id = setTimeout(() => setMostrarRascunho(false), AVISO_MS);
     return () => clearTimeout(id);
   }, [mostrarRascunho, carimboRascunho]);
+
+  /**
+   * Cria a matéria ou o tópico e já deixa selecionado.
+   *
+   * Selecionar sozinho é o ponto: ela abriu este painel no meio de cadastrar
+   * uma carta, e ter que voltar e escolher na lista seria perder o fio.
+   */
+  async function confirmarCriacao() {
+    const nome = nomeNovo.trim();
+    if (!nome || criandoAgora) return;
+
+    setCriandoAgora(true);
+    setErro(null);
+
+    try {
+      if (criando === "materia") {
+        const novaId = await criarMateria(supabase, nome);
+        recarregar();
+        setMateriaId(novaId);
+        // Matéria nova nasce sem tópicos: o seletor de tópico fica vazio até
+        // ela criar o primeiro, e o botão salvar continua desabilitado.
+        setTopicoId("");
+        setToast("Matéria criada");
+      } else if (criando === "topico" && materiaId) {
+        const novoId = await criarTopico(supabase, materiaId, nome);
+        recarregar();
+        setTopicoId(novoId);
+        setToast("Tópico criado");
+      }
+
+      setNomeNovo("");
+      setCriando(null);
+    } catch (e) {
+      setErro(
+        e instanceof Error ? `Não deu para criar. ${e.message}` : "Não deu para criar.",
+      );
+      setCriando(null);
+    } finally {
+      setCriandoAgora(false);
+    }
+  }
 
   function marcarDigitacao() {
     digitou.current = true;
@@ -248,17 +306,6 @@ function Formulario() {
     );
   }
 
-  if (materias.length === 0) {
-    return (
-      <Tela className={styles.tela}>
-        <p className={styles.aviso}>
-          Nenhuma matéria cadastrada. É preciso ter matéria e tópico antes de
-          adicionar conteúdo.
-        </p>
-      </Tela>
-    );
-  }
-
   return (
     <Tela className={styles.tela}>
       <header className={styles.cabecalho}>
@@ -284,50 +331,87 @@ function Formulario() {
 
       <div className={styles.rolagem}>
         <div className={styles.seletores}>
-          <label className="ee-visually-hidden" htmlFor="materia">
-            Matéria
-          </label>
-          <select
-            id="materia"
-            className={styles.select}
-            value={materiaId}
-            onChange={(e) => {
-              const nova = materias.find((m) => m.id === e.target.value);
-              setMateriaId(e.target.value);
-              setTopicoId(nova?.topicos[0]?.id ?? "");
-            }}
-          >
-            {materias.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.nome}
-              </option>
-            ))}
-          </select>
+          <div className={styles.seletor}>
+            <label className="ee-visually-hidden" htmlFor="materia">
+              Matéria
+            </label>
+            <select
+              id="materia"
+              className={styles.select}
+              value={materiaId}
+              disabled={materias.length === 0}
+              onChange={(e) => {
+                const nova = materias.find((m) => m.id === e.target.value);
+                setMateriaId(e.target.value);
+                setTopicoId(nova?.topicos[0]?.id ?? "");
+              }}
+            >
+              {materias.length === 0 && <option value="">Nenhuma matéria</option>}
+              {materias.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.nome}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className={styles.novo}
+              onClick={() => {
+                setNomeNovo("");
+                setCriando("materia");
+              }}
+              aria-label="Criar matéria"
+              title="Criar matéria"
+            >
+              +
+            </button>
+          </div>
 
-          <label className="ee-visually-hidden" htmlFor="topico">
-            Tópico
-          </label>
-          <select
-            id="topico"
-            className={styles.select}
-            value={topicoId}
-            onChange={(e) => setTopicoId(e.target.value)}
-            disabled={!materiaAtual || materiaAtual.topicos.length === 0}
-          >
-            {materiaAtual?.topicos.length === 0 && (
-              <option value="">Sem tópicos</option>
-            )}
-            {materiaAtual?.topicos.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.nome}
-              </option>
-            ))}
-          </select>
+          <div className={styles.seletor}>
+            <label className="ee-visually-hidden" htmlFor="topico">
+              Tópico
+            </label>
+            <select
+              id="topico"
+              className={styles.select}
+              value={topicoId}
+              onChange={(e) => setTopicoId(e.target.value)}
+              disabled={!materiaAtual || materiaAtual.topicos.length === 0}
+            >
+              {(!materiaAtual || materiaAtual.topicos.length === 0) && (
+                <option value="">Sem tópicos</option>
+              )}
+              {materiaAtual?.topicos.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.nome}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className={styles.novo}
+              onClick={() => {
+                setNomeNovo("");
+                setCriando("topico");
+              }}
+              disabled={!materiaId}
+              aria-label="Criar tópico"
+              title={materiaId ? "Criar tópico" : "Escolha uma matéria primeiro"}
+            >
+              +
+            </button>
+          </div>
         </div>
+
+        {materias.length === 0 && (
+          <p className={styles.dicaVazia}>
+            Nenhuma matéria ainda. Toque no + para criar a primeira.
+          </p>
+        )}
 
         {materiaAtual && materiaAtual.topicos.length === 0 && (
           <p className={styles.dicaVazia}>
-            Esta matéria não tem tópicos. Escolha outra para conseguir salvar.
+            Esta matéria não tem tópicos. Toque no + ao lado para criar um.
           </p>
         )}
 
@@ -444,6 +528,32 @@ function Formulario() {
         </button>
       </footer>
 
+      <BottomSheet
+        aberto={criando !== null}
+        titulo={criando === "materia" ? "Nova matéria" : "Novo tópico"}
+        aoFechar={() => setCriando(null)}
+      >
+        <input
+          type="text"
+          className={styles.inputSheet}
+          value={nomeNovo}
+          placeholder={criando === "materia" ? "Nome da matéria" : "Nome do tópico"}
+          aria-label={criando === "materia" ? "Nome da matéria" : "Nome do tópico"}
+          onChange={(e) => setNomeNovo(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") confirmarCriacao();
+          }}
+        />
+        <button
+          type="button"
+          className={styles.salvar}
+          onClick={confirmarCriacao}
+          disabled={!nomeNovo.trim() || criandoAgora}
+        >
+          {criandoAgora ? "Criando…" : "Criar"}
+        </button>
+      </BottomSheet>
+
       <Toast mensagem={toast} aoSumir={() => setToast(null)} />
     </Tela>
   );
@@ -536,13 +646,13 @@ function LinhaDeAlternativa({
   aoRemover: () => void;
 }) {
   const transicao = useMotionPreset("ui");
+  const entrada = useEntrada();
   const letra = letraDaAlternativa(indice);
 
   return (
     <motion.div
       className={styles.linhaAlternativa}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      {...entrada}
       transition={transicao}
     >
       <button
